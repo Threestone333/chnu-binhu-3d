@@ -1,0 +1,41 @@
+# Blender & Unreal Engine large binaries / backups
+*.blend
+*.blend1
+*.blend2
+seasonal_scenes/
+UE_Campus_Project/
+
+# Rendered frame sequences & large uncompressed videos (>50MB)
+raw_frames/
+_frames_v5_1440p_png/
+scripts/_frames_v5_1440p_png/
+result/*.mp4
+*.mp4
+*.mov
+*.avi
+*.mkv
+
+# Legacy v2/v3/v4 & UE5 intermediate scripts (keep v5 core modeling/rendering/export scripts)
+scripts/*_v2.py
+scripts/*_v3.py
+scripts/*_v4.py
+scripts/*_v4.ps1
+scripts/bench.py
+scripts/export_drone_telemetry.py
+scripts/generate_pbr_textures.py
+scripts/probe_ue59_gpu_and_api.py
+scripts/_vse_encode_helper.py
+
+# Intermediate exports & large temporary assets
+scripts/base.glb
+scripts/*.json
+scripts/*.jsonl
+scripts/osm
+
+# Python & logs
+__pycache__/
+*.py[cod]
+*.log
+*.tmp
+.DS_Store
+Thumbs.db

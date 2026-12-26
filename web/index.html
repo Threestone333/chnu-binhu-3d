@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>淮北师范大学滨湖校区 · 1:1 三维数字孪生交互平台</title>
+  <style>
+    :root {
+      --glass-bg: rgba(14, 18, 28, 0.72);
+      --glass-border: rgba(255, 255, 255, 0.14);
+      --accent: #f59e0b;
+      --text-main: #f8fafc;
+      --text-dim: #cbd5e1;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      background: #0b1020;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: var(--text-main);
+      user-select: none;
+    }
+    #canvas-container { width: 100%; height: 100%; position: fixed; inset: 0; }
+
+    /* Top-left title badge */
+    .hud-header {
+      position: fixed; top: 18px; left: 20px; z-index: 20;
+      padding: 12px 18px; border-radius: 14px;
+      background: var(--glass-bg); backdrop-filter: blur(14px);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.32);
+      max-width: 340px;
+    }
+    .hud-header h1 {
+      font-size: 16px; font-weight: 700; letter-spacing: 0.4px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .hud-header .badge {
+      font-size: 10px; font-weight: 600; padding: 2px 7px; border-radius: 999px;
+      background: rgba(245, 158, 11, 0.22); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.4);
+    }
+    .hud-header p {
+      margin-top: 5px; font-size: 12px; color: var(--text-dim); line-height: 1.45;
+    }
+
+    /* Top-right Four Seasons & Rendering Panel */
+    .season-panel {
+      position: fixed; top: 18px; right: 20px; z-index: 20;
+      padding: 14px; border-radius: 14px;
+      background: var(--glass-bg); backdrop-filter: blur(14px);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.32);
+      width: 248px;
+    }
+    .panel-title {
+      font-size: 11px; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 1px; color: var(--text-dim); margin-bottom: 10px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .season-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+    }
+    .season-btn {
+      appearance: none; border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.06); color: var(--text-main);
+      padding: 9px 10px; border-radius: 10px; cursor: pointer;
+      font-size: 12.5px; font-weight: 600; text-align: left;
+      transition: all 0.22s ease; display: flex; flex-direction: column; gap: 2px;
+    }
+    .season-btn small { font-size: 10px; font-weight: 400; color: var(--text-dim); }
+    .season-btn:hover { background: rgba(255,255,255,0.14); transform: translateY(-1px); }
+    .season-btn.active {
+      border-color: var(--season-color, #f59e0b);
+      background: color-mix(in srgb, var(--season-color, #f59e0b) 24%, rgba(15,23,42,0.7));
+      box-shadow: 0 0 18px color-mix(in srgb, var(--season-color, #f59e0b) 35%, transparent);
+    }
+    .extra-controls {
+      margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.1);
+      display: flex; gap: 8px;
+    }
+    .mini-btn {
+      flex: 1; padding: 6px 8px; border-radius: 8px; font-size: 11.5px;
+      border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.06);
+      color: var(--text-main); cursor: pointer; transition: all 0.2s;
+    }
+    .mini-btn:hover { background: rgba(255,255,255,0.15); }
+    .mini-btn.active { background: rgba(56, 189, 248, 0.26); border-color: #38bdf8; color: #e0f2fe; }
+
+    /* Bottom Landmark Bar + 2K Video CTA */
+    .bottom-dock {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      z-index: 20; display: flex; flex-direction: column; align-items: center; gap: 10px;
+      max-width: calc(100vw - 24px);
+    }
+    .landmark-bar {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 7px;
+      padding: 8px 10px; border-radius: 14px;
+      background: var(--glass-bg); backdrop-filter: blur(14px);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+    }
+    .lm-btn {
+      appearance: none; border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.06); color: var(--text-main);
+      padding: 7px 13px; border-radius: 9px; font-size: 12.5px; font-weight: 500;
+      cursor: pointer; transition: all 0.2s ease; white-space: nowrap;
+    }
+    .lm-btn:hover { background: rgba(255,255,255,0.16); transform: translateY(-1px); }
+    .lm-btn.active {
+      background: rgba(245, 158, 11, 0.26); border-color: #fbbf24; color: #fef3c7;
+    }
+    .video-cta {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 9px 20px; border-radius: 999px; text-decoration: none;
+      font-size: 13px; font-weight: 600; color: #fff;
+      background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+      box-shadow: 0 6px 22px rgba(234, 88, 12, 0.42);
+      border: 1px solid rgba(255,255,255,0.22);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .video-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(234, 88, 12, 0.58);
+    }
+
+    /* Loading Overlay */
+    #loading-overlay {
+      position: fixed; inset: 0; z-index: 50;
+      background: radial-gradient(circle at 50% 42%, #18233a 0%, #090d18 100%);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 16px; transition: opacity 0.6s ease;
+    }
+    #loading-overlay.hidden { opacity: 0; pointer-events: none; }
+    .loader-title { font-size: 20px; font-weight: 700; letter-spacing: 0.6px; }
+    .loader-sub { font-size: 13px; color: var(--text-dim); }
+    .progress-track {
+      width: 280px; height: 6px; border-radius: 999px;
+      background: rgba(255,255,255,0.12); overflow: hidden;
+    }
+    #progress-fill {
+      width: 0%; height: 100%; border-radius: 999px;
+      background: linear-gradient(90deg, #38bdf8, #f59e0b);
+      transition: width 0.15s ease;
+    }
+    #progress-text { font-size: 12px; color: #94a3b8; font-variant-numeric: tabular-nums; }
+
+    @media (max-width: 720px) {
+      .hud-header { top: 10px; left: 10px; padding: 9px 12px; max-width: 210px; }
+      .hud-header h1 { font-size: 13.5px; }
+      .hud-header p { display: none; }
+      .season-panel { top: 10px; right: 10px; width: 170px; padding: 10px; }
+      .season-btn { padding: 6px 8px; font-size: 11.5px; }
+      .season-btn small { display: none; }
+      .lm-btn { padding: 6px 9px; font-size: 11.5px; }
+    }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="canvas-container"></div>
+
+  <div id="loading-overlay">
+    <div class="loader-title">淮北师范大学 · 滨湖校区 1:1 数字孪生</div>
+    <div class="loader-sub">正在加载轻量化 Draco 三维校园模型与实时光影管线...</div>
+    <div class="progress-track"><div id="progress-fill"></div></div>
+    <div id="progress-text">初始化 WebGL 引擎...</div>
+  </div>
+
+  <div class="hud-header">
+    <h1>淮北师范大学滨湖校区 <span class="badge">1:1 WebGL</span></h1>
+    <p>左键旋转 · 右键平移 · 滚轮缩放 · 点击下方地标一键飞跃</p>
+  </div>
+
+  <div class="season-panel">
+    <div class="panel-title">
+      <span>四季光影切换</span>
+      <span id="season-tag" style="color:#fbbf24">春 · 暖阳</span>
+    </div>
+    <div class="season-grid">
+      <button class="season-btn active" data-season="spring" style="--season-color:#4ade80">
+        🌸 春 · 清晨
+        <small>晴朗暖阳 · 花海</small>
+      </button>
+      <button class="season-btn" data-season="summer" style="--season-color:#38bdf8">
+        ☀️ 夏 · 盛夏
+        <small>高角烈日 · 绿思湖</small>
+      </button>
+      <button class="season-btn" data-season="autumn" style="--season-color:#f59e0b">
+        🍂 秋 · 黄金时刻
+        <small>暖色夕阳 · 玻璃反光</small>
+      </button>
+      <button class="season-btn" data-season="winter" style="--season-color:#818cf8">
+        ❄️ 冬 · 黄昏微光
+        <small>覆雪雾效 · 暮色</small>
+      </button>
+    </div>
+    <div class="extra-controls">
+      <button id="btn-autorotate" class="mini-btn">⟳ 自动环绕</button>
+      <button id="btn-bloom" class="mini-btn active">✦ 泛光开启</button>
+    </div>
+  </div>
+
+  <div class="bottom-dock">
+    <div class="landmark-bar" id="landmark-bar">
+      <button class="lm-btn active" data-lm="gate">正大门 · H型双塔</button>
+      <button class="lm-btn" data-lm="library">图书馆</button>
+      <button class="lm-btn" data-lm="lake">绿思湖 · 折桥/日新亭</button>
+      <button class="lm-btn" data-lm="dorm">宿舍 / 小水房</button>
+      <button class="lm-btn" data-lm="phase2">二期建筑群</button>
+      <button class="lm-btn" data-lm="overview">全校俯瞰</button>
+    </div>
+    <a class="video-cta" href="https://github.com/Threestone333/chnu-binhu-3d/releases/tag/v1.0" target="_blank" rel="noopener noreferrer">
+      🎬 观看 2K 电影级航拍视频 (GitHub Releases)
+    </a>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+    import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
+    import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+    import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+    import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+    import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+    const container = document.getElementById('canvas-container');
+    const loadingOverlay = document.getElementById('loading-overlay');
+    const progressFill = document.getElementById('progress-fill');
+    const progressText = document.getElementById('progress-text');
+    const seasonTag = document.getElementById('season-tag');
+
+    // 1. Renderer & ACES Filmic Tone Mapping + PCFSoftShadowMap
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.08;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    container.appendChild(renderer.domElement);
+
+    // 2. Scene, Camera, OrbitControls
+    const scene = new THREE.Scene();
+    scene.fog = new THREE.FogExp2(0xcfe4f7, 0.00042);
+
+    const camera = new THREE.PerspectiveCamera(46, window.innerWidth / window.innerHeight, 0.5, 4500);
+    camera.position.set(28, 18, 304);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.06;
+    controls.maxPolarAngle = Math.PI * 0.492;
+    controls.minDistance = 8;
+    controls.maxDistance = 1600;
+    controls.target.set(6, 9, 232);
+    controls.update();
+
+    // 3. Post-Processing: Subtle Bloom + OutputPass
+    const composer = new EffectComposer(renderer);
+    composer.addPass(new RenderPass(scene, camera));
+    const bloomPass = new UnrealBloomPass(
+      new THREE.Vector2(window.innerWidth, window.innerHeight),
+      0.24, 0.48, 0.86
+    );
+    composer.addPass(bloomPass);
+    composer.addPass(new OutputPass());
+    let bloomEnabled = true;
+
+    // 4. Procedural Sky Gradient Dome + PMREM Environment Generator
+    const skyUniforms = {
+      topColor: { value: new THREE.Color(0x3b82f6) },
+      horizonColor: { value: new THREE.Color(0xdbeafe) },
+      groundColor: { value: new THREE.Color(0x64748b) },
+      sunDir: { value: new THREE.Vector3(0.4, 0.55, 0.6).normalize() },
+      sunColor: { value: new THREE.Color(0xfff5db) },
+    };
+    const skyMat = new THREE.ShaderMaterial({
+      uniforms: skyUniforms,
+      side: THREE.BackSide,
+      depthWrite: false,
+      vertexShader: `
+        varying vec3 vWorldDir;
+        void main() {
+          vec4 wp = modelMatrix * vec4(position, 1.0);
+          vWorldDir = normalize(position);
+          gl_Position = projectionMatrix * viewMatrix * wp;
+        }
+      `,
+      fragmentShader: `
+        uniform vec3 topColor;
+        uniform vec3 horizonColor;
+        uniform vec3 groundColor;
+        uniform vec3 sunDir;
+        uniform vec3 sunColor;
+        varying vec3 vWorldDir;
+        void main() {
+          vec3 dir = normalize(vWorldDir);
+          float h = dir.y;
+          vec3 col = h >= 0.0
+            ? mix(horizonColor, topColor, pow(clamp(h, 0.0, 1.0), 0.55))
+            : mix(horizonColor, groundColor, clamp(-h * 3.0, 0.0, 1.0));
+          float sunDot = max(dot(dir, normalize(sunDir)), 0.0);
+          col += sunColor * (pow(sunDot, 220.0) * 1.35 + pow(sunDot, 16.0) * 0.22);
+          gl_FragColor = vec4(col, 1.0);
+        }
+      `,
+    });
+    const skyDome = new THREE.Mesh(new THREE.SphereGeometry(2600, 32, 20), skyMat);
+    scene.add(skyDome);
+
+    const pmremGenerator = new THREE.PMREMGenerator(renderer);
+    pmremGenerator.compileEquirectangularShader();
+    let currentEnvRT = null;
+
+    function updatePMREM() {
+      const envScene = new THREE.Scene();
+      const envSky = new THREE.Mesh(new THREE.SphereGeometry(50, 24, 16), skyMat);
+      envScene.add(envSky);
+      const rt = pmremGenerator.fromScene(envScene, 0.04);
+      if (currentEnvRT) currentEnvRT.dispose();
+      currentEnvRT = rt;
+      scene.environment = rt.texture;
+    }
+
+    // 5. Lights (2048x2048 PCFSoftShadowMap)
+    const hemiLight = new THREE.HemisphereLight(0xdbeafe, 0x475569, 0.65);
+    scene.add(hemiLight);
+
+    const sunLight = new THREE.DirectionalLight(0xfff4e0, 2.4);
+    sunLight.position.set(220, 320, 260);
+    sunLight.castShadow = true;
+    sunLight.shadow.mapSize.set(2048, 2048);
+    sunLight.shadow.camera.near = 20;
+    sunLight.shadow.camera.far = 1800;
+    const d = 580;
+    sunLight.shadow.camera.left = -d;
+    sunLight.shadow.camera.right = d;
+    sunLight.shadow.camera.top = d;
+    sunLight.shadow.camera.bottom = -d;
+    sunLight.shadow.bias = -0.00045;
+    sunLight.shadow.normalBias = 0.08;
+    scene.add(sunLight);
+
+    // 6. Four Seasons Presets
+    const SEASONS = {
+      spring: {
+        label: '春 · 暖阳',
+        sunPos: [260, 290, 240],
+        sunColor: 0xfff5e4,
+        sunIntensity: 2.35,
+        hemiSky: 0xdbeafe,
+        hemiGround: 0x5c6b57,
+        hemiIntensity: 0.72,
+        skyTop: 0x3b82f6,
+        skyHorizon: 0xdbeafe,
+        skyGround: 0x64748b,
+        fogColor: 0xcfe4f7,
+        fogDensity: 0.00042,
+        exposure: 1.08,
+        bloomStrength: 0.22,
+        envIntensity: 0.95,
+      },
+      summer: {
+        label: '夏 · 盛夏',
+        sunPos: [140, 480, 130],
+        sunColor: 0xffffff,
+        sunIntensity: 2.75,
+        hemiSky: 0xbae6fd,
+        hemiGround: 0x4d6b53,
+        hemiIntensity: 0.78,
+        skyTop: 0x1d4ed8,
+        skyHorizon: 0xbfe7ff,
+        skyGround: 0x475569,
+        fogColor: 0xc2e2f7,
+        fogDensity: 0.00030,
+        exposure: 1.04,
+        bloomStrength: 0.18,
+        envIntensity: 1.05,
+      },
+      autumn: {
+        label: '秋 · 黄金时刻',
+        sunPos: [-480, 128, 195],
+        sunColor: 0xffa74f,
+        sunIntensity: 3.15,
+        hemiSky: 0xfed7aa,
+        hemiGround: 0x573b2c,
+        hemiIntensity: 0.62,
+        skyTop: 0x2b3a67,
+        skyHorizon: 0xfb923c,
+        skyGround: 0x432818,
+        fogColor: 0xe6a87c,
+        fogDensity: 0.00056,
+        exposure: 1.14,
+        bloomStrength: 0.36,
+        envIntensity: 1.25,
+      },
+      winter: {
+        label: '冬 · 黄昏微光',
+        sunPos: [-320, 95, -240],
+        sunColor: 0xc7d2fe,
+        sunIntensity: 1.55,
+        hemiSky: 0x94a3b8,
+        hemiGround: 0x334155,
+        hemiIntensity: 0.78,
+        skyTop: 0x172554,
+        skyHorizon: 0x7c8db5,
+        skyGround: 0x1e293b,
+        fogColor: 0x8fa1bf,
+        fogDensity: 0.00078,
+        exposure: 1.06,
+        bloomStrength: 0.32,
+        envIntensity: 0.85,
+      },
+    };
+
+    const seasonalMeshes = { spring: [], summer: [], autumn: [], winter: [] };
+    let activeSeason = 'spring';
+
+    function applySeason(key) {
+      const cfg = SEASONS[key];
+      if (!cfg) return;
+      activeSeason = key;
+      seasonTag.textContent = cfg.label;
+
+      sunLight.position.set(...cfg.sunPos);
+      sunLight.color.setHex(cfg.sunColor);
+      sunLight.intensity = cfg.sunIntensity;
+
+      hemiLight.color.setHex(cfg.hemiSky);
+      hemiLight.groundColor.setHex(cfg.hemiGround);
+      hemiLight.intensity = cfg.hemiIntensity;
+
+      skyUniforms.topColor.value.setHex(cfg.skyTop);
+      skyUniforms.horizonColor.value.setHex(cfg.skyHorizon);
+      skyUniforms.groundColor.value.setHex(cfg.skyGround);
+      skyUniforms.sunDir.value.set(...cfg.sunPos).normalize();
+      skyUniforms.sunColor.value.setHex(cfg.sunColor);
+
+      scene.fog.color.setHex(cfg.fogColor);
+      scene.fog.density = cfg.fogDensity;
+      renderer.toneMappingExposure = cfg.exposure;
+      bloomPass.strength = bloomEnabled ? cfg.bloomStrength : 0;
+
+      updatePMREM();
+      scene.environmentIntensity = cfg.envIntensity;
+
+      // Toggle seasonal exclusive layers exported from Blender
+      for (const sKey of Object.keys(seasonalMeshes)) {
+        const show = sKey === key;
+        for (const obj of seasonalMeshes[sKey]) obj.visible = show;
+      }
+
+      document.querySelectorAll('.season-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.season === key);
+      });
+    }
+
+    // 7. Landmark Camera Presets (converted from Blender Z-up to Three.js Y-up: X, Z, -Y)
+    const LANDMARKS = {
+      gate:     { pos: [28, 18, 304],     target: [6, 9, 232] },
+      library:  { pos: [-24, 24, 34],     target: [8, 22, -64] },
+      lake:     { pos: [-122, 28, 66],    target: [-192, 3.5, 18] },
+      dorm:     { pos: [-260, 42, 48],    target: [-510, 10, 26] },
+      phase2:   { pos: [145, 132, -96],   target: [320, 16, -325] },
+      overview: { pos: [70, 240, 380],    target: [-40, 8, -40] },
+    };
+
+    let camAnim = null;
+    function flyTo(lmKey) {
+      const lm = LANDMARKS[lmKey];
+      if (!lm) return;
+      camAnim = {
+        startPos: camera.position.clone(),
+        endPos: new THREE.Vector3(...lm.pos),
+        startTarget: controls.target.clone(),
+        endTarget: new THREE.Vector3(...lm.target),
+        t: 0,
+        duration: 1.35,
+      };
+      document.querySelectorAll('.lm-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.lm === lmKey);
+      });
+    }
+
+    // 8. Load Draco-Compressed GLB Model
+    const dracoLoader = new DRACOLoader();
+    dracoLoader.setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/libs/draco/gltf/');
+    const gltfLoader = new GLTFLoader();
+    gltfLoader.setDRACOLoader(dracoLoader);
+
+    applySeason('spring');
+
+    gltfLoader.load(
+      './assets/campus_light.glb',
+      (gltf) => {
+        const root = gltf.scene;
+        root.traverse((child) => {
+          if (child.isMesh) {
+            child.castShadow = true;
+            child.receiveShadow = true;
+            const mat = child.material;
+            if (mat && mat.isMeshStandardMaterial) {
+              // Enhance glass & water reflectivity with PMREM
+              const name = (child.name + ' ' + (mat.name || '')).toLowerCase();
+              if (name.includes('glass') || name.includes('玻璃') || name.includes('窗')) {
+                mat.roughness = Math.min(mat.roughness, 0.14);
+                mat.metalness = Math.max(mat.metalness, 0.35);
+                mat.envMapIntensity = 1.8;
+              } else if (name.includes('water') || name.includes('湖面') || name.includes('水面')) {
+                mat.roughness = 0.08;
+                mat.metalness = 0.15;
+                mat.envMapIntensity = 2.0;
+              }
+            }
+          }
+          if (child.name.includes('春季专属')) seasonalMeshes.spring.push(child);
+          if (child.name.includes('夏季专属')) seasonalMeshes.summer.push(child);
+          if (child.name.includes('秋季专属')) seasonalMeshes.autumn.push(child);
+          if (child.name.includes('冬季专属')) seasonalMeshes.winter.push(child);
+        });
+        scene.add(root);
+        applySeason(activeSeason);
+        progressFill.style.width = '100%';
+        progressText.textContent = '加载完成';
+        setTimeout(() => loadingOverlay.classList.add('hidden'), 300);
+      },
+      (xhr) => {
+        if (xhr.total > 0) {
+          const pct = Math.min(99, Math.round((xhr.loaded / xhr.total) * 100));
+          progressFill.style.width = pct + '%';
+          progressText.textContent = `已加载 ${(xhr.loaded / 1048576).toFixed(1)} MB / ${(xhr.total / 1048576).toFixed(1)} MB (${pct}%)`;
+        } else {
+          progressText.textContent = `已加载 ${(xhr.loaded / 1048576).toFixed(1)} MB...`;
+        }
+      },
+      (err) => {
+        console.error('GLB Load Error:', err);
+        progressText.textContent = '模型加载失败，请确认 web/assets/campus_light.glb 存在并通过 HTTP 服务访问';
+      }
+    );
+
+    // 9. UI Event Bindings
+    document.querySelectorAll('.season-btn').forEach((btn) => {
+      btn.addEventListener('click', () => applySeason(btn.dataset.season));
+    });
+    document.querySelectorAll('.lm-btn').forEach((btn) => {
+      btn.addEventListener('click', () => flyTo(btn.dataset.lm));
+    });
+    const btnAuto = document.getElementById('btn-autorotate');
+    btnAuto.addEventListener('click', () => {
+      controls.autoRotate = !controls.autoRotate;
+      controls.autoRotateSpeed = 0.65;
+      btnAuto.classList.toggle('active', controls.autoRotate);
+    });
+    const btnBloom = document.getElementById('btn-bloom');
+    btnBloom.addEventListener('click', () => {
+      bloomEnabled = !bloomEnabled;
+      bloomPass.strength = bloomEnabled ? SEASONS[activeSeason].bloomStrength : 0;
+      btnBloom.classList.toggle('active', bloomEnabled);
+      btnBloom.textContent = bloomEnabled ? '✦ 泛光开启' : '✧ 泛光关闭';
+    });
+
+    // Cancel fly animation on manual drag
+    controls.addEventListener('start', () => { camAnim = null; });
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      composer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    // 10. Animation Loop
+    const clock = new THREE.Clock();
+    function animate() {
+      requestAnimationFrame(animate);
+      const dt = Math.min(clock.getDelta(), 0.05);
+      if (camAnim) {
+        camAnim.t += dt / camAnim.duration;
+        const k = Math.min(1, camAnim.t);
+        const ease = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+        camera.position.lerpVectors(camAnim.startPos, camAnim.endPos, ease);
+        controls.target.lerpVectors(camAnim.startTarget, camAnim.endTarget, ease);
+        if (k >= 1) camAnim = null;
+      }
+      controls.update();
+      composer.render();
+    }
+    animate();
+  </script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+# 淮北师范大学滨湖校区 · 1:1 三维数字孪生与四季航拍工程
+
+> 基于 Blender 5.3 + Cycles RTX 3060 Ti `OPTIX` 离线渲染与 Three.js 轻量化 WebGL 实时引擎打造的**淮北师范大学滨湖校区（CHU Binhu Campus）1:1 精度三维数字孪生项目**。
+
+[![在线逛校园](https://img.shields.io/badge/🌐_在线逛校园-GitHub_Pages-f59e0b?style=for-the-badge)](https://threestone333.github.io/chnu-binhu-3d/web/)
+[![2K 航拍成片](https://img.shields.io/badge/🎬_2K_电影级航拍-GitHub_Releases-ea580c?style=for-the-badge)](https://github.com/Threestone333/chnu-binhu-3d/releases/tag/v1.0)
+
+---
+
+## 🌐 在线交互体验（无需安装，浏览器即开即逛）
+
+- **在线三维校园入口**：👉 **[https://threestone333.github.io/chnu-binhu-3d/web/](https://threestone333.github.io/chnu-binhu-3d/web/)**
+- **核心交互特性**：
+  - 基于 Draco 压缩的轻量化 GLB 校园模型（`web/assets/campus_light.glb`），支持自由环绕、平移、缩放浏览。
+  - **一键地标飞跃**：正大门 H 型双塔、图书馆、绿思湖折桥/日新亭、宿舍/小水房、二期建筑群、全校俯瞰。
+  - **实时四季光影切换**：支持一键切换 **春 / 夏 / 秋（黄金时刻暖色夕阳斜射）/ 冬（黄昏微光雾效）**，同步联动太阳高度角、色温、天空渐变、`FogExp2` 雾效、`PMREM` 玻璃与湖面反射及 `UnrealBloomPass` 泛光。
+
+---
+
+## 📸 四季实景渲染效果一览
+
+| 🌸 春日 · 正大门 H 型双塔与立体校徽 | ☀️ 夏日 · 绿思湖折桥与六角红顶日新亭 |
+| :---: | :---: |
+| ![春日正大门](docs/images/01_south_gate_spring.jpg) | ![夏日绿思湖](docs/images/02_green_lake_summer.jpg) |
+
+| 🍂 秋日 · 黄金时刻暖色夕阳与湖光倒影 | ❄️ 冬日 · 黄昏覆雪与行政楼/图书馆远景 |
+| :---: | :---: |
+| ![秋日黄金时刻](docs/images/03_library_sunset_autumn.jpg) | ![冬日黄昏覆雪](docs/images/04_campus_dusk_winter.jpg) |
+
+<details>
+<summary>🏛️ 查看更多：图书馆与西向红砖四坡顶行政楼全景</summary>
+
+![图书馆与行政楼](docs/images/05_library_and_admin.jpg)
+
+</details>
+
+---
+
+## 🏛️ 1:1 实景还原亮点清单
+
+本项目以实测校园路网与建筑体块为基准，对滨湖校区标志性细节进行逐项 1:1 校验与还原：
+
+- **① 正大门（南主入口）**：精准还原**左侧 H 型双塔门楼**与 `1024×1024` 高清立体校徽、右侧花岗岩校名墙，以及门前外广场与内部对称交汇路网。
+- **② 图书馆与行政楼核心区**：BH001 图书馆七开间壁柱立面、南主入口四柱对联雨棚与 38 级花岗岩大阶梯、明德广场与西向红砖四坡顶行政楼。
+- **③ 绿思湖景区**：严格还原**九曲折桥与六角红顶日新亭**（无多余直桥与南岸亭），搭配湖岸植物群落与实时水面反射。
+- **④ 全校 101 条单连通道路与围栏**：完整贯通全校 101 条主干道与支路网络（含斜向海川路与最外围完整校园围栏）。
+- **⑤ 一期生活区细节**：7-8-9 号宿舍楼通道与对面**小水房**、一期食堂及澡堂/医务室/超市清晰 3D 立体标识、菜鸟驿站与图书馆后山坡。
+- **⑥ 二期建筑群与地形校验**：红顶幼儿园、合院二期食堂、蓝色跑道与平顶高层公寓群；西侧真实山体与裸岩山林（无虚假西湖）。
+- **⑦ 严格实景约束**：**全校彻底零长椅**；**西南门仅保留门卫室与闸机（无校名）**。
+
+---
+
+## 🎬 离线 2K 电影级航拍渲染参数
+
+本项目离线航拍成片采用 Blender 5.3.1 + Cycles GPU 管线渲染：
+
+| 参数项 | 配置详情 |
+| :--- | :--- |
+| **渲染引擎与硬件** | Cycles · NVIDIA GeForce **RTX 3060 Ti (`OPTIX`)** 独占加速 |
+| **分辨率与帧率** | **2560 × 1440 (2K QHD)** @ **30 fps**（600 帧，20.0 秒） |
+| **采样与降噪** | `Persistent Data` + `Adaptive Sampling`（56 samples，阈值 `0.028`）+ `OPTIX` GPU AI Denoiser (`RGB_ALBEDO_NORMAL`) |
+| **无人机运镜** | **$C^2$ 连续 Clamped Cubic B-Spline** 慢速航拍轨迹（正大门中轴穿行 → 明德广场/行政楼 → 绿思湖折桥/日新亭 → 宿舍与小水房 → 图书馆 165° 大弧环绕高潮 → 二期建筑群与冬日黄昏全景） |
+| **四季光影过渡** | 连续 Bézier 曲线插值太阳仰角/方位角、大气色温与四季专属植被/积雪图层 |
+
+---
+
+## 📦 附件下载（GitHub Releases）
+
+由于 2K 高清航拍视频与完整 Blender 工程体积较大，已统一托管于 **[GitHub Releases `v1.0`](https://github.com/Threestone333/chnu-binhu-3d/releases/tag/v1.0)**：
+
+- 🎬 **2K 电影级四季航拍成片**：[`campus_drone_final.mp4`](https://github.com/Threestone333/chnu-binhu-3d/releases/tag/v1.0)（2560×1440 @ 30fps H.264）
+- 🧱 **完整 Blender 1:1 工程文件**：[`campus_v5_1to1.blend.zip`](https://github.com/Threestone333/chnu-binhu-3d/releases/tag/v1.0)（含完整建模与四季材质节点）
+
+---
+
+## 📁 仓库目录结构
+
+```text
+chnu-binhu-3d/
+├── index.html                    # 根入口自动跳转至 ./web/
+├── README.md                     # 项目说明文档
+├── docs/
+│   └── images/                   # 四季实景高清截图
+│       ├── 01_south_gate_spring.jpg
+│       ├── 02_green_lake_summer.jpg
+│       ├── 03_library_sunset_autumn.jpg
+│       ├── 04_campus_dusk_winter.jpg
+│       └── 05_library_and_admin.jpg
+├── web/
+│   ├── index.html                # Three.js 轻量化交互单页应用
+│   └── assets/
+│       └── campus_light.glb      # Draco 压缩网页端三维校园模型
+└── scripts/
+    ├── geo_v5.py                 # 1:1 校园地形、道路与建筑坐标定义
+    ├── scene_parts_v5.py         # 核心建筑与地标部件参数化建模
+    ├── build_v5_mcp.py           # 主场景组装、四季光影与 B-Spline 运镜脚本
+    ├── render_v5_drone_final.py  # RTX 3060 Ti OPTIX 2K 离线渲染脚本
+    └── export_web_glb_v5.py      # 轻量化 Draco GLB 网页端导出脚本
+```
+
+---
+
+## 🛠️ 本地运行网页端
+
+```bash
+git clone https://github.com/Threestone333/chnu-binhu-3d.git
+cd chnu-binhu-3d
+python -m http.server 8080
+# 浏览器打开 http://localhost:8080/web/
+```
