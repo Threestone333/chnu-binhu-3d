@@ -119,13 +119,12 @@ def build_all_custom_parts_v5(ctx):
         for j in range(-11, 12):
             box('stone', 5.0, -256.0 + j * 2.5, 0.078, 107.2, 0.020, 0.004)
 
-        # Curved white granite curbs framing the south end of 明德广场 (Y=-196.5) & symmetrical inner road throat (Photo 1!)
+        # Curved white granite curbs framing the south end of 明德广场 (Y=-196.5) & smooth circular-arc inner road throat (圈2!)
         box('paint', 5.0, -196.8, 0.14, 86.5, 0.55, 0.22)
-        for side_s, cx_i in [(-1, -39.5), (1, 49.5)]:
-            # Symmetrical inner green corner islands wrapping the inward curve of 弘美路 & 至善路 INSIDE the gate!
-            box('granite', cx_i, -223.5, 0.18, 14.0, 8.5, 0.28)
-            box('turf', cx_i, -223.5, 0.35, 13.0, 7.5, 0.10)
-            box('hedge', cx_i, -223.5, 0.55, 11.4, 5.8, 0.42)
+        for side_s, cx_i in [(-1, -43.5), (1, 53.5)]:
+            box('granite', cx_i, -224.8, 0.18, 11.5, 6.6, 0.28)
+            box('turf', cx_i, -224.8, 0.35, 10.5, 5.6, 0.10)
+            box('hedge', cx_i, -224.8, 0.55, 9.2, 4.4, 0.42)
 
         # A. LEFT H-SHAPED MONUMENTAL TWIN-TOWER PORTAL ('H型门头在左侧', centered at X = -26.5, Y = -232.0, Photo 1 & Photo 12!)
         hx_c = -26.5
@@ -615,17 +614,11 @@ def build_all_custom_parts_v5(ctx):
         for side_b, g_txt in [(-4.8, '男浴室'), (4.8, '女浴室')]:
             box('g1', bx + side_b, by - 0.12, 1.78, 3.4, 0.14, 2.95)
             label(g_txt, 'cream', bx + side_b, by - 2.30, 3.84, 0.56, c, 0.0)
-        # Rooftop solar hot-water collector banks & steam vents on Bathhouse wing (z = 11.2m)
+        # Rooftop solar hot-water collector banks & steam vents on Bathhouse wing (z = 11.2m; 圈8已删除道路中央BH064多余开水房建筑!)
         for rx_s in range(-776, -724, 9):
             box('steel', rx_s, -212.0, 11.15, 6.4, 0.18, 1.25)
             box('azure', rx_s, -212.2, 11.55, 6.2, 2.4, 0.10)
-        # Adjacent 1-story 开水房 (BH064 at (-703, -204)) card-operated hot-water tap row (A_174s!)
-        box('cream', -703.0, -195.8, 2.85, 9.6, 1.5, 0.24)
-        for tap_i in range(-3, 4):
-            box('steel', -703.0 + tap_i * 1.15, -195.9, 1.22, 0.42, 0.24, 0.68)
-            box('azure', -703.0 + tap_i * 1.15, -195.75, 1.32, 0.24, 0.05, 0.18)
-        label('开水房', 'flag', -703.0, -195.0, 2.86, 0.48, c, pi)
-        floating_3d_badge('澡堂', '一期公共浴室 1-2F · 紧邻开水房', 'rim', -724.0, -225.2, 0.05, 6.8, c, yaw=0.0)
+        floating_3d_badge('澡堂', '一期公共浴室 1-2F', 'rim', -724.0, -225.2, 0.05, 6.8, c, yaw=0.0)
 
         # 4) Prominent floating 3D badge for 一期食堂（岸香餐厅） at North Colonnade (-652, -148)
         floating_3d_badge('一期食堂', '岸香餐厅（三层综合餐饮中心）', 'flag', -652.0, -146.5, 0.05, 10.6, c, yaw=pi)
@@ -692,22 +685,21 @@ def build_all_custom_parts_v5(ctx):
         label('淮师大附属幼儿园', 'flag', 96.0, 269.6, 4.4, 0.78, ck)
         done('⑥ BH026 附属幼儿园 | 鲜红坡屋顶 · 太阳能集热板与蓝黄橙彩色塑胶活动场', ck, bev=0.015)
 
-        # B. BH023 二期食堂 — 3F Red-Brick & Crisp White Structural-Grid Polygonal Courtyard Canteen (Aerial #21 & #27!)
+        # B. BH023 二期食堂 — 圈7整体北移 +38m (Y_center=380)，腾出南侧空间形成标准三岔路口!
         cc = col('BH023 二期食堂', 'Campus_Buildings')
         h_c2 = 3 * 4.3 + 0.50  # 13.4m
+        dy_c2 = 38.0
         c2_wings = [
-            (398.0, 358.0, 72.0, 22.0),  # North main wing
-            (373.0, 334.0, 22.0, 34.0),  # West wing
-            (423.0, 334.0, 22.0, 34.0),  # East wing
-            (398.0, 320.0, 48.0, 16.0),  # South entrance wing
+            (398.0, 358.0 + dy_c2, 72.0, 22.0),  # North main wing
+            (373.0, 334.0 + dy_c2, 22.0, 34.0),  # West wing
+            (423.0, 334.0 + dy_c2, 22.0, 34.0),  # East wing
+            (398.0, 320.0 + dy_c2, 48.0, 16.0),  # South entrance wing
         ]
-        # Central flat light-grey concrete roof deck enclosing inner service atrium (#21 & #27!)
-        box('granite', 398.0, 339.0, 9.2, 34.0, 24.0, 0.65)
-        snow_boxes.append((398.0, 339.0, 9.60, 33.0, 23.0, 0.12, 0.0))
+        box('granite', 398.0, 339.0 + dy_c2, 9.2, 34.0, 24.0, 0.65)
+        snow_boxes.append((398.0, 339.0 + dy_c2, 9.60, 33.0, 23.0, 0.12, 0.0))
         for wx, wy, ww, wd in c2_wings:
             box('stone', wx, wy, 0.48, ww + 0.35, wd + 0.35, 0.96)
             box('redbrick', wx, wy, h_c2 / 2, ww, wd, h_c2)
-            # Crisp white exposed column-and-spandrel structural grid (#21!)
             for fl in range(3):
                 zf = 0.50 + (fl + 0.55) * 4.3
                 box('paint', wx, wy, zf + 2.05, ww + 0.42, wd + 0.42, 0.38)
@@ -731,11 +723,10 @@ def build_all_custom_parts_v5(ctx):
                                 box('g2', wx + sx * (ww / 2 + 0.12), py_col + pd * 0.5, zf, 0.10, pd * 0.74, 2.55)
             box('paint', wx, wy, h_c2 + 0.22, ww + 1.5, wd + 1.5, 0.42)
             roof(wx, wy, h_c2 + 0.45, ww + 2.3, wd + 2.3, 2.65, 'tiles')
-        # Glazed South Entrance Canopy
-        box('paint', 398.0, 310.2, 4.4, 16.0, 3.8, 0.42)
-        stairs(398.0, 308.4, 0.55, 14.0, 4)
-        label('二 期 食 堂', 'flag', 398.0, 308.2, 4.42, 0.92, cc)
-        floating_3d_badge('二期食堂', '二期生活区大型餐饮中心', 'flag', 398.0, 304.5, 0.05, 8.2, cc, yaw=0.0)
+        box('paint', 398.0, 310.2 + dy_c2, 4.4, 16.0, 3.8, 0.42)
+        stairs(398.0, 308.4 + dy_c2, 0.55, 14.0, 4)
+        label('二 期 食 堂', 'flag', 398.0, 308.2 + dy_c2, 4.42, 0.92, cc)
+        floating_3d_badge('二期食堂', '二期生活区大型餐饮中心', 'flag', 398.0, 304.5 + dy_c2, 0.05, 8.2, cc, yaw=0.0)
         done('⑥ BH023 二期食堂 | 红砖白框多边形合院餐厅', cc, bev=0.015)
 
         # C. BH024 二期浴室 (736, 408 — 2F Red-Brick & White-Trim Bathhouse with Rooftop Solar Panels, Aerial #19!)
@@ -782,25 +773,29 @@ def build_all_custom_parts_v5(ctx):
             roof(ax, ay, 8.35, aw + 1.6, ad + 1.6, 2.1, rmat)
             done(f'{bid_a} {aname}', 'Campus_Buildings', bev=0.012)
 
-        # F. BH066 一期 1-6 栋学生公寓对面小水房 (-552.5, -31.0 — 对照 Photo 13 左下角实景重建！)
-        c_wh = col('BH066 一期宿舍小水房', 'Campus_Buildings')
-        wx_h, wy_h = -552.5, -31.0
-        box('walk', wx_h - 2.2, wy_h, 0.055, 14.5, 16.5, 0.11)
-        box('stone', wx_h, wy_h, 0.22, 9.8, 13.3, 0.44)
-        box('paint', wx_h, wy_h, 1.98, 9.4, 12.9, 3.55)
-        box('cream', wx_h, wy_h, 3.82, 10.1, 13.6, 0.24)
-        roof(wx_h, wy_h, 3.96, 10.6, 14.1, 1.45, 'tiles')
-        # West-facing service canopy & row of stainless-steel card-swipe hot-water dispensers facing 1-6栋宿舍!
-        box('paint', wx_h - 5.5, wy_h, 2.88, 1.9, 9.6, 0.20)
-        for py_s in [-4.2, 4.2]:
-            rod('steel', (wx_h - 6.2, wy_h + py_s, 0.08), (wx_h - 6.2, wy_h + py_s, 2.80), 0.06, 8)
-        for tap_y in [-3.2, -1.6, 0.0, 1.6, 3.2]:
-            box('steel', wx_h - 4.82, wy_h + tap_y, 1.25, 0.26, 0.56, 0.78)
-            box('azure', wx_h - 4.96, wy_h + tap_y, 1.38, 0.05, 0.28, 0.22)
-        for wy_w in [-3.6, 3.6]:
-            box('g2', wx_h + 4.74, wy_h + wy_w, 2.05, 0.08, 2.6, 1.45)
-        label('小 水 房', 'flag', wx_h - 6.48, wy_h, 2.89, 0.52, c_wh, -pi / 2)
-        done('BH066 一期1-6栋宿舍对面小水房', c_wh, bev=0.012)
+        # F. BH066 一期 1-6 栋学生公寓对面小水房 (-547.8, -31.0) + 圈4新增 BH067 西区宿舍新建小水房 (-662.0, 33.0)!
+        for wid_h, wname_h, wx_h, wy_h, ww_h, wd_h, face_dir in [
+            ('BH066', '一期1-6栋宿舍对面小水房', -547.8, -31.0, 9.4, 12.9, -1),
+            ('BH067', '西区宿舍中部新建小水房', -662.0, 33.0, 10.4, 13.4, 1),
+        ]:
+            c_wh = col(f'{wid_h} {wname_h}', 'Campus_Buildings')
+            box('walk', wx_h + face_dir * 2.0, wy_h, 0.055, ww_h + 5.0, wd_h + 3.6, 0.11)
+            box('stone', wx_h, wy_h, 0.22, ww_h + 0.4, wd_h + 0.4, 0.44)
+            box('paint', wx_h, wy_h, 1.98, ww_h, wd_h, 3.55)
+            box('cream', wx_h, wy_h, 3.82, ww_h + 0.7, wd_h + 0.7, 0.24)
+            roof(wx_h, wy_h, 3.96, ww_h + 1.3, wd_h + 1.3, 1.50, 'tiles')
+            cx_can = wx_h + face_dir * (ww_h / 2 + 0.85)
+            box('paint', cx_can, wy_h, 2.88, 1.9, 9.6, 0.20)
+            for py_s in [-4.2, 4.2]:
+                rod('steel', (wx_h + face_dir * (ww_h / 2 + 1.5), wy_h + py_s, 0.08),
+                    (wx_h + face_dir * (ww_h / 2 + 1.5), wy_h + py_s, 2.80), 0.06, 8)
+            for tap_y in [-3.2, -1.6, 0.0, 1.6, 3.2]:
+                box('steel', wx_h + face_dir * (ww_h / 2 + 0.15), wy_h + tap_y, 1.25, 0.26, 0.56, 0.78)
+                box('azure', wx_h + face_dir * (ww_h / 2 + 0.29), wy_h + tap_y, 1.38, 0.05, 0.28, 0.22)
+            for wy_w in [-3.6, 3.6]:
+                box('g2', wx_h - face_dir * (ww_h / 2 + 0.04), wy_h + wy_w, 2.05, 0.08, 2.6, 1.45)
+            label('小 水 房', 'flag', wx_h + face_dir * (ww_h / 2 + 1.78), wy_h, 2.89, 0.52, c_wh, pi / 2 if face_dir > 0 else -pi / 2)
+            done(f'{wid_h} {wname_h}', c_wh, bev=0.012)
 
         # G. ① 高知公寓路口中央岗亭、黄网格禁停线与 ② 二期操场旁路口侧停车位（对照 Photo 7 1:1重建！）
         c_rd = 'Campus_Roads'
@@ -1272,11 +1267,10 @@ def build_all_custom_parts_v5(ctx):
             (46.0, -198.0, pi / 2, 8),   # ① 正大门至善路起点
             (-62.5, 48.0, pi / 2, 10),   # ③ 图书馆西学思路单车位
             (60.0, -74.0, 0.0, 7),       # ③ 行政楼西北侧单车位
-            (-172.0, -8.5, 0.0, 8),      # ④ 绿思湖折桥东北侧单车位
             (-710.0, -152.0, pi / 2, 10),# ⑤ 一期食堂与超市/医务室门口单车位
             (-160.0, 194.0, radians(32.5), 9), # ⑧ 菜鸟驿站门前单车位
             (-502.0, -242.0, pi / 2, 7), # ② 西南门内侧单车位
-            (386.0, 306.0, 0.0, 10),     # ⑥ 二期食堂门前单车位
+            (386.0, 343.5, 0.0, 10),     # ⑥ 二期食堂门前单车位(随二期食堂同步北移)
             (182.0, 224.0, pi / 2, 8),   # ⑥ 第二运动场西侧单车位
         ]
         for bbx, bby, bbang, bcnt in bike_bays:

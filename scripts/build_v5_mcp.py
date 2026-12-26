@@ -123,13 +123,15 @@ def build_complete_v5_scene():
         (7, 2, 0), (8, 2, 1), (9, 2, 2),
         (10, 3, 0), (11, 3, 1), (12, 3, 2),
     ]
-    # Smooth Continuous 4-Season Transition Windows across Slow Drone Film (Frames 101..700 = 20.0s @ 30fps):
-    #   Spring (101..210) --smooth 50f--> Summer (260..355) --smooth 55f--> Golden-Hour Autumn (410..575) --smooth 50f--> Winter & Dusk (625..700)
+    # Smooth Continuous 4-Season Transition Windows across V6 30.0s Slow Drone Film (Frames 101..1000 = 900 frames @ 30fps):
+    #   Every adjacent season pair has an 85-frame (~2.83s, within 2.5~3.0s) continuous Bezier/sinusoidal overlap transition!
+    #   - Spring (101..225) --85f smooth overlap--> Summer (310..445) --85f smooth overlap-->
+    #     Autumn & Golden Hour (530..755) --85f smooth overlap--> Winter Dusk & Snow (840..1000)
     SMOOTH_SEASON_CURVE = [
-        (101, 0), (210, 0),
-        (260, 1), (355, 1),
-        (410, 2), (575, 2),
-        (625, 3), (700, 3),
+        (101, 0), (225, 0),
+        (310, 1), (445, 1),
+        (530, 2), (755, 2),
+        (840, 3), (1000, 3),
     ]
 
     def apply_smooth_after_100(id_data):
@@ -172,13 +174,13 @@ def build_complete_v5_scene():
         for fr, s_idx, t_idx in SEASON_START_FRAMES:
             setattr(target, attr, fn_s_tod(s_idx, t_idx))
             target.keyframe_insert(data_path=attr, frame=fr)
-        # Smoothly ramp up streetlamp & interior window warm glow during Golden Hour -> Winter Dusk (frames 460..700)!
+        # Smoothly ramp up streetlamp & interior window warm glow during Golden Hour -> Winter Dusk (frames 660..1000)!
         tod_curve = [
             (101, fn_s_tod(0, 0)),
-            (380, fn_s_tod(1, 0)),
-            (490, fn_s_tod(2, 1) * 0.45),
-            (615, fn_s_tod(3, 1) * 0.85),
-            (700, fn_s_tod(3, 2) * 0.72),
+            (580, fn_s_tod(1, 0)),
+            (715, fn_s_tod(2, 1) * 0.42),
+            (850, fn_s_tod(3, 1) * 0.88),
+            (1000, fn_s_tod(3, 2) * 0.78),
         ]
         for fr, val in tod_curve:
             setattr(target, attr, val)
@@ -246,15 +248,28 @@ def build_complete_v5_scene():
         mat(k, c, r, mt)
 
     for j, c in enumerate(['425966', '607a82', '364c5a', '768991', '263d47', '586e79']):
-        # High-reflectivity architectural curtain-wall glass (`Roughness = 0.055`, `Coat = 0.85`) for rich sky & Golden-Hour reflections!
-        b = get_bsdf(mat('g' + str(j), c, .055, .48, emit=[1.1, 0, .45, 2.1, 0, .25][j]).node_tree)
+        # Physical architectural curtain-wall glass with authentic Fresnel reflection + subtle refraction!
+        b = get_bsdf(mat('g' + str(j), c, .042, .38, emit=[1.15, 0, .48, 2.2, 0, .28][j]).node_tree)
+        if 'IOR' in b.inputs:
+            b.inputs['IOR'].default_value = 1.52
+        if 'Transmission Weight' in b.inputs:
+            b.inputs['Transmission Weight'].default_value = .28
         if 'Coat Weight' in b.inputs:
-            b.inputs['Coat Weight'].default_value = .85
+            b.inputs['Coat Weight'].default_value = .92
         if 'Coat Roughness' in b.inputs:
-            b.inputs['Coat Roughness'].default_value = .03
+            b.inputs['Coat Roughness'].default_value = .022
 
     mat('light', 'fff8dd', .32, emit=10)
-    mat('lake', '285e5c', .045, .36, 2.2)
+    lake_m = mat('lake', '245958', .036, .22, 2.4)
+    lake_b = get_bsdf(lake_m.node_tree)
+    if 'IOR' in lake_b.inputs:
+        lake_b.inputs['IOR'].default_value = 1.333
+    if 'Transmission Weight' in lake_b.inputs:
+        lake_b.inputs['Transmission Weight'].default_value = .22
+    if 'Coat Weight' in lake_b.inputs:
+        lake_b.inputs['Coat Weight'].default_value = .95
+    if 'Coat Roughness' in lake_b.inputs:
+        lake_b.inputs['Coat Roughness'].default_value = .018
     mat('outer', '758653', .92, 0, .09)
     mat('snow', 'eff4f8', .74, 0, 1.8)
     mat('rapeseed', 'f5c722', .58, 0, 1.5)
@@ -603,11 +618,12 @@ def build_complete_v5_scene():
             box('paint', x - 3.2 + .8 * i, y, .058, .42, 3.3, .012)
     done('主要路口人行斑马线', 'Campus_Roads')
 
-    # 4. Verified Lakes ONLY: ④ 绿思湖 & 二期东侧荷风园 (ZERO west water!)
+    # 4. Verified Lake ONLY: ④ 绿思湖 (圈6东侧错误湖泊已彻底删除!)
+    lake_names = ['绿思湖 · 护岸与湖面']
     for j, poly in enumerate(D['L']):
         A.put('lake', [(x, y, -.06) for x, y in poly[:-1]][::-1])
         rim('stone', poly, 0, .46, .28)
-        done(['绿思湖 · 护岸与湖面', '二期东侧荷风园 · 护岸与水面'][j], 'Green_Lake')
+        done(lake_names[min(j, len(lake_names) - 1)], 'Green_Lake')
 
     # 5. Stadiums & Fences
     def fence(x, y, w, d, h, name, gate=4):
@@ -751,9 +767,66 @@ def build_complete_v5_scene():
         label('滨湖报告厅', 'gold', 8, 146.35, 4.62, .72, c, pi)
         done('BH001 北侧滨湖报告厅与采光内院', c)
 
-        # Top Circular Emblem + South Portico + 38-Step Grand Staircase
-        for r, y, m in [(2.21, 55.76, 'gold'), (2.12, 55.68, 'bronze'), (1.65, 55.6, 'gold'), (1.6, 55.56, 'bronze')]:
-            rod(m, (8, 56, 43.65), (8, y, 43.65), r, 64)
+        # 10. Real Photo-Matched Top-Attic Sculpted 3D Bronze & Champagne-Gold CHNU Emblem + South Portico + 38-Step Grand Staircase
+        if 'lib_emblem_bronze_gold' not in M:
+            m_le = bpy.data.materials.new('lib_emblem_bronze_gold')
+            m_le.use_nodes = True
+            nt_le = m_le.node_tree
+            bsdf_le = get_bsdf(nt_le)
+            if 'Coat Weight' in bsdf_le.inputs:
+                bsdf_le.inputs['Coat Weight'].default_value = 0.72
+            if 'Coat Roughness' in bsdf_le.inputs:
+                bsdf_le.inputs['Coat Roughness'].default_value = 0.045
+            alb_lp = TEX_DIR / 'chnu_library_emblem_albedo.png'
+            met_lp = TEX_DIR / 'chnu_library_emblem_metallic.png'
+            rgh_lp = TEX_DIR / 'chnu_library_emblem_roughness.png'
+            bmp_lp = TEX_DIR / 'chnu_library_emblem_bump.png'
+            if alb_lp.exists():
+                im_la = bpy.data.images.load(str(alb_lp), check_existing=True)
+                tn_la = nt_le.nodes.new('ShaderNodeTexImage'); tn_la.image = im_la
+                nt_le.links.new(tn_la.outputs['Color'], bsdf_le.inputs['Base Color'])
+            if met_lp.exists():
+                im_lm = bpy.data.images.load(str(met_lp), check_existing=True)
+                im_lm.colorspace_settings.name = 'Non-Color'
+                tn_lm = nt_le.nodes.new('ShaderNodeTexImage'); tn_lm.image = im_lm
+                nt_le.links.new(tn_lm.outputs['Color'], bsdf_le.inputs['Metallic'])
+            if rgh_lp.exists():
+                im_lr = bpy.data.images.load(str(rgh_lp), check_existing=True)
+                im_lr.colorspace_settings.name = 'Non-Color'
+                tn_lr = nt_le.nodes.new('ShaderNodeTexImage'); tn_lr.image = im_lr
+                nt_le.links.new(tn_lr.outputs['Color'], bsdf_le.inputs['Roughness'])
+            if bmp_lp.exists():
+                im_lb = bpy.data.images.load(str(bmp_lp), check_existing=True)
+                im_lb.colorspace_settings.name = 'Non-Color'
+                tn_lb = nt_le.nodes.new('ShaderNodeTexImage'); tn_lb.image = im_lb
+                bm_le = nt_le.nodes.new('ShaderNodeBump')
+                bm_le.inputs['Strength'].default_value = 0.88
+                bm_le.inputs['Distance'].default_value = 0.055
+                nt_le.links.new(tn_lb.outputs['Color'], bm_le.inputs['Height'])
+                nt_le.links.new(bm_le.outputs['Normal'], bsdf_le.inputs['Normal'])
+            M['lib_emblem_bronze_gold'] = m_le
+
+        # Sculpted 5.36m-diameter 3D Bronze-and-Gold Emblem mounted flush on South Attic Center (X=8.0, Y=55.47..56.02, Z=43.58)
+        lx_e, ly_wall, lz_e = 8.0, 56.02, 43.58
+        r_lib_e = 2.68
+        n_lib_seg = 64
+        rod('bronze', (lx_e, ly_wall, lz_e), (lx_e, 55.66, lz_e), r_lib_e + 0.10, n_lib_seg)
+        rod('gold',   (lx_e, 55.72, lz_e),   (lx_e, 55.58, lz_e), r_lib_e + 0.04, n_lib_seg)
+        rod('bronze', (lx_e, 55.62, lz_e),   (lx_e, 55.54, lz_e), r_lib_e - 0.05, n_lib_seg)
+        for rad_ring, th_ring, y_front in [(r_lib_e - 0.03, 0.075, 55.47), (r_lib_e * 0.645, 0.055, 55.49)]:
+            for ks in range(n_lib_seg):
+                a0_r = 2.0 * pi * ks / n_lib_seg
+                a1_r = 2.0 * pi * (ks + 1) / n_lib_seg
+                p0_r = (lx_e + rad_ring * cos(a0_r), y_front, lz_e + rad_ring * sin(a0_r))
+                p1_r = (lx_e + rad_ring * cos(a1_r), y_front, lz_e + rad_ring * sin(a1_r))
+                rod('gold', p0_r, p1_r, th_ring * 0.55, 8)
+        lib_ev, lib_euv = [], []
+        for ks in range(n_lib_seg):
+            ang_le = 2.0 * pi * ks / n_lib_seg
+            cs_le, sn_le = cos(ang_le), sin(ang_le)
+            lib_ev.append((lx_e + (r_lib_e - 0.04) * cs_le, 55.52, lz_e + (r_lib_e - 0.04) * sn_le))
+            lib_euv.append((0.5 + 0.492 * cs_le, 0.5 + 0.492 * sn_le))
+        A.put('lib_emblem_bronze_gold', lib_ev, [tuple(range(n_lib_seg))], uvs=lib_euv)
         box('stone', 8, 54.5, 8.4, 29, 3.2, 16.8)
         for x in [-.6, 8, 16.6]:
             box('g4', x, 52.83, 11.12, 6.76, .25, 9.56)
@@ -813,7 +886,7 @@ def build_complete_v5_scene():
     build_library_and_plazas()
 
     # 7. Teaching Buildings, Phase-1 Canteen/Service Base, Phase-1 & Phase-2 Dormitories (with Flat Parapet Roofs on High-Rise Towers!)
-    CUSTOM_SKIP_IDS = {'BH001', 'BH006', 'BH023', 'BH024', 'BH025', 'BH026', 'BH027', 'BH063', 'BH065', 'BH066'}
+    CUSTOM_SKIP_IDS = {'BH001', 'BH006', 'BH023', 'BH024', 'BH025', 'BH026', 'BH027', 'BH063', 'BH065', 'BH066', 'BH067'}
 
     def build_general_building_v5(b):
         bid = b['id']
@@ -1280,14 +1353,14 @@ def build_complete_v5_scene():
     spring_obj = done('春季专属 · 金色油菜花海与门前春花坛', 'Season_Spring')
     bind_season_visibility([spring_obj], 0)
 
-    for lx, ly, rx, ry, cnt in [(-252, -32, 14, 10, 60), (-220, -28, 12, 9, 45), (508, 255, 18, 14, 50)]:
+    for lx, ly, rx, ry, cnt in [(-252, -32, 14, 10, 60), (-220, -28, 12, 9, 45)]:
         for _ in range(cnt):
             ang_l = ran(0, 2 * pi); rad_l = sqrt(ran(0, 1))
             px, py = lx + rx * rad_l * cos(ang_l), ly + ry * rad_l * sin(ang_l)
             rod('lotusLeaf', (px, py, -0.045), (px, py, -0.025), ran(0.32, 0.58), 10)
             if ran(0, 1) < 0.28:
                 blob('lotusPink' if ran(0, 1) < 0.75 else 'petalWhite', px + ran(-.15, .15), py + ran(-.15, .15), 0.12, 0.14, 0.14, 0.16, 6, 0.1)
-    summer_obj = done('夏季专属 · 绿思湖与东侧荷风园荷叶荷花', 'Season_Summer')
+    summer_obj = done('夏季专属 · 绿思湖荷叶荷花', 'Season_Summer')
     bind_season_visibility([summer_obj], 1)
 
     for ax0, ay0, ax1, ay1, cnt in [
@@ -1343,16 +1416,51 @@ def build_complete_v5_scene():
     s.world.use_nodes = True
     w_nt = s.world.node_tree
     sky = w_nt.nodes.new('ShaderNodeTexSky')
-    sky.sky_type = 'MULTIPLE_SCATTERING'; sky.sun_disc = False
+    try:
+        sky.sky_type = 'NISHITA'
+    except Exception:
+        sky.sky_type = 'MULTIPLE_SCATTERING'
+    sky.sun_disc = False
     bg = next(n for n in w_nt.nodes if n.type == 'BACKGROUND')
     w_nt.links.new(sky.outputs[0], bg.inputs['Color'])
 
-    # Fast Zero-Noise Cycles Mist Pass + Compositor Atmospheric Depth-Mist & Golden/Dusk Glare (3.5x faster than 3D volume raymarching!)
+    # Bounded High-Altitude Physical Volumetric Atmospheric Scatter (`Volume Scatter`) for aerial perspective & Tyndall warmth!
+    vol_mat = bpy.data.materials.new('大气高空轻薄体积雾 · Volume_Scatter')
+    vol_mat.use_nodes = True
+    v_nt = vol_mat.node_tree
+    for nd in list(v_nt.nodes):
+        if nd.type != 'OUTPUT_MATERIAL':
+            v_nt.nodes.remove(nd)
+    v_out = next(nd for nd in v_nt.nodes if nd.type == 'OUTPUT_MATERIAL')
+    v_scat = v_nt.nodes.new('ShaderNodeVolumeScatter')
+    v_scat.inputs['Anisotropy'].default_value = 0.62
+    anim_season(v_scat.inputs['Density'], 'default_value', [0.00014, 0.00008, 0.00019, 0.00028], owner=v_nt)
+    anim_season(v_scat.inputs['Color'], 'default_value', [
+        (0.86, 0.93, 1.00, 1.0),
+        (0.88, 0.95, 1.00, 1.0),
+        (1.00, 0.84, 0.66, 1.0),
+        (0.80, 0.88, 0.98, 1.0),
+    ], owner=v_nt)
+    v_nt.links.new(v_scat.outputs['Volume'], v_out.inputs['Volume'])
+
+    vol_me = bpy.data.meshes.new('Atmospheric_Volume_Domain_Mesh')
+    vx0, vx1, vy0, vy1, vz0, vz1 = -1650.0, 1650.0, -1150.0, 1350.0, -2.0, 320.0
+    vol_verts = [(vx0, vy0, vz0), (vx1, vy0, vz0), (vx1, vy1, vz0), (vx0, vy1, vz0),
+                 (vx0, vy0, vz1), (vx1, vy0, vz1), (vx1, vy1, vz1), (vx0, vy1, vz1)]
+    vol_faces = [(0, 3, 2, 1), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)]
+    vol_me.from_pydata(vol_verts, [], vol_faces)
+    vol_me.materials.append(vol_mat)
+    vol_obj = obj('高空轻薄体积雾域 · Volume_Scatter_Domain', vol_me, 'Lighting', (0, 0, 0))
+    vol_obj.display_type = 'BOUNDS'
+    if hasattr(vol_obj, 'visible_shadow'):
+        vol_obj.visible_shadow = False
+
+    # Cycles Mist Pass + Compositor Atmospheric Depth-Mist & Cinematic Fog Glow (`Fog Glow`)
     vl = s.view_layers[0]
     vl.use_pass_mist = True
     s.world.mist_settings.use_mist = True
-    s.world.mist_settings.start = 110.0
-    s.world.mist_settings.depth = 1450.0
+    s.world.mist_settings.start = 130.0
+    s.world.mist_settings.depth = 1550.0
     s.world.mist_settings.falloff = 'QUADRATIC'
 
     s.use_nodes = True
@@ -1366,21 +1474,43 @@ def build_complete_v5_scene():
                 mix_mist.blend_type = 'MIX'
                 mst_mul = c_nt.nodes.new('CompositorNodeMath')
                 mst_mul.operation = 'MULTIPLY'
-                # Subtle atmospheric haze strength (slightly stronger in Spring morning & Winter mist!)
-                anim_season(mst_mul.inputs[1], 'default_value', [0.22, 0.12, 0.18, 0.30], owner=c_nt)
+                anim_season(mst_mul.inputs[1], 'default_value', [0.16, 0.08, 0.14, 0.24], owner=c_nt)
                 anim_season(mix_mist.inputs[2], 'default_value', [
-                    (0.78, 0.86, 0.95, 1.0),
-                    (0.76, 0.85, 0.96, 1.0),
-                    (0.92, 0.78, 0.62, 1.0),
-                    (0.72, 0.80, 0.90, 1.0),
+                    (0.80, 0.88, 0.96, 1.0),
+                    (0.78, 0.87, 0.97, 1.0),
+                    (0.95, 0.80, 0.62, 1.0),
+                    (0.73, 0.81, 0.92, 1.0),
                 ], owner=c_nt)
                 c_nt.links.new(rl.outputs['Mist'], mst_mul.inputs[0])
                 c_nt.links.new(mst_mul.outputs[0], mix_mist.inputs[0])
                 c_nt.links.new(rl.outputs['Image'], mix_mist.inputs[1])
+
+                img_tail = mix_mist.outputs['Image']
+                try:
+                    glare = c_nt.nodes.new('CompositorNodeGlare')
+                    if hasattr(glare, 'glare_type'):
+                        glare.glare_type = 'FOG_GLOW'
+                    if hasattr(glare, 'quality'):
+                        glare.quality = 'MEDIUM'
+                    if hasattr(glare, 'threshold'):
+                        glare.threshold = 0.88
+                    if hasattr(glare, 'size'):
+                        glare.size = 7
+                    if hasattr(glare, 'mix'):
+                        glare.mix = -0.65
+                    if 'Threshold' in glare.inputs:
+                        glare.inputs['Threshold'].default_value = 0.88
+                    if 'Strength' in glare.inputs:
+                        glare.inputs['Strength'].default_value = 0.25
+                    c_nt.links.new(img_tail, glare.inputs['Image'])
+                    img_tail = glare.outputs['Image']
+                except Exception as eg:
+                    print("Fog Glow node setup note:", eg)
+
                 in_sock = comp_out.inputs.get('Image') or comp_out.inputs[0]
-                c_nt.links.new(mix_mist.outputs['Image'], in_sock)
+                c_nt.links.new(img_tail, in_sock)
         except Exception as e_comp:
-            print("Compositor mist setup note:", e_comp)
+            print("Compositor mist/glare setup note:", e_comp)
 
     sun = bpy.data.lights.new('太阳 · 滨湖', 'SUN')
     sun.angle = radians(1.15)  # Crisp dappled leaf shadow definition!
@@ -1417,20 +1547,21 @@ def build_complete_v5_scene():
         sun.keyframe_insert(data_path='energy', frame=fr)
         sun.keyframe_insert(data_path='color', frame=fr)
 
-    # Smooth Dynamic Solar & Sky Evolution across Drone Film (Frames 101..700):
-    #   Morning Soft Light (Spring) -> High Bright Noon (Summer) -> Low Slanting Golden-Hour Warm Sunset (Autumn Library Orbit!) -> Cool Winter Dusk & Warm Lamps!
-    sun.angle = radians(1.02)
+    # Smooth Dynamic Solar & Nishita Sky Evolution across V6 30s Drone Film (Frames 101..1000 = 900 frames @ 30fps):
+    #   Spring Morning (101..280) -> Summer High Noon (310..470) -> Autumn Transition (530..660) ->
+    #   Golden-Hour Slanting Amber Sunset on Library & Emblem (675..810) -> Winter Dusk Twilight & Warm Lamps (845..1000)!
+    sun.angle = radians(0.86)  # Crisp dappled foliage shadows (`斑驳碎影`)!
     DYNAMIC_SUN_KEYS = [
         # (frame, elev_deg, azim_deg_from_south, sun_energy, sun_rgb, sky_strength, aerosol)
-        (101, 23.0, -58.0, 5.5, (1.00, 0.94, 0.85), 0.104, 1.22),  # Spring清新柔和春日晨光 (ESE soft morning rays)
-        (205, 38.0, -32.0, 6.8, (1.00, 0.97, 0.91), 0.114, 1.05),  # Late morning clear spring transition
-        (268, 59.0,   5.0, 8.5, (1.00, 0.99, 0.95), 0.122, 0.86),  # Summer明亮日光 + 清晰树影与绿思湖倒影
-        (355, 45.0,  34.0, 7.9, (1.00, 0.93, 0.82), 0.110, 1.06),  # Late summer afternoon transition
-        (415, 16.5,  63.0, 7.8, (1.00, 0.75, 0.45), 0.088, 1.55),  # Autumn黄金时刻低角度暖色夕阳斜射 (Library slow push-in & long dappled shadows!)
-        (515, 12.5,  72.0, 7.2, (1.00, 0.68, 0.36), 0.080, 1.66),  # Peak Golden-Hour blazing sunset reflections across Library glass curtain walls!
-        (575, 10.8,  76.0, 6.0, (1.00, 0.64, 0.34), 0.072, 1.74),  # Late Golden-Hour glow wrapping Library east & rear hill
-        (630, 13.5,  46.0, 4.2, (0.86, 0.93, 1.00), 0.096, 1.88),  # Winter清冷通透冬日斜光 + 渐进覆雪
-        (700,  4.2,  58.0, 1.5, (0.75, 0.84, 1.00), 0.036, 2.08),  # Winter冬日黄昏微光与轻雾 + 路灯与窗户暖光点缀!
+        (101,  22.5, -56.0, 5.4, (1.00, 0.95, 0.86), 0.105, 1.18),  # Spring柔和清新春日晨光
+        (235,  37.0, -28.0, 6.9, (1.00, 0.97, 0.92), 0.115, 1.02),  # Spring->Summer平滑重叠过渡
+        (335,  59.5,   4.0, 8.6, (1.00, 0.99, 0.95), 0.124, 0.84),  # Summer高角度明亮日光·清晰树影与湖面倒影
+        (455,  46.0,  30.0, 7.9, (1.00, 0.94, 0.83), 0.112, 1.04),  # Summer->Autumn平滑重叠过渡
+        (565,  27.5,  52.0, 7.5, (1.00, 0.84, 0.60), 0.098, 1.36),  # Autumn二期金秋午后暖光
+        (685,  13.8,  66.0, 7.6, (1.00, 0.70, 0.38), 0.082, 1.62),  # Golden Hour重返图书馆·低角度暖琥珀夕阳斜射!
+        (765,  10.2,  73.0, 6.4, (1.00, 0.64, 0.33), 0.072, 1.74),  # Golden Hour高潮·玻璃幕墙与立体校徽浓郁暖金反光!
+        (850,  11.5,  48.0, 3.8, (0.85, 0.93, 1.00), 0.088, 1.92),  # Autumn->Winter平滑重叠·清冷通透冬日斜光与渐进薄雪
+        (1000,  3.4,  58.0, 1.1, (0.74, 0.83, 1.00), 0.032, 2.12),  # Winter冬日黄昏微光与轻雾·路灯与建筑窗户暖光柔和点亮!
     ]
     for fr, el_d, az_d, s_en, s_col, sk_st, aer in DYNAMIC_SUN_KEYS:
         el = radians(el_d); az = radians(az_d)
@@ -1481,42 +1612,40 @@ def build_complete_v5_scene():
     cam('V06b_⑥红顶幼儿园与二期食堂近景', (42, 218, 34.0), (96, 268, 7.0), 30)
     cam('V07_⑦西侧山体_无西湖真实山岩山林与围栏', (-735, -275, 58.0), (-915, -45, 32.0), 28)
     cam('V08_⑧快递站菜鸟驿站_斜向海川路与图书馆后山坡', (-202, 148, 34.0), (-142, 196, 5.0), 29)
+    cam('V10_⑩图书馆正面仰视与顶部立体校徽特写', (8.0, 2.0, 13.5), (8.0, 55.6, 33.5), 31)
+    cam('V10b_⑩图书馆顶部立体校徽近景特写', (8.0, 26.0, 32.0), (8.0, 55.5, 43.5), 50)
 
     # =========================================================================
-    # SILKY-SMOOTH C² CUBIC B-SPLINE SLOW DRONE FLIGHT (Frames 101..700 = 600 frames @ 30fps = 20.0s)
-    #   - Pure drone cinematography (cyclist hidden; zero follow-cam) evaluated via C² Clamped Cubic B-Spline!
-    #   - OPENING (Spring): Starts dead-center outside Main South Gate (X=5.8, Y=-298) facing Library straight ahead,
-    #     framing Left H-Shaped Twin-Tower Portal + 1024x1024 3D Emblem AND Right Granite School-Name Wall;
-    #     flies straight through central entrance (X=5.2, NEVER passing under Left H-Tower at X=-26.5!).
-    #   - ADVANCE (Summer): Sweeps smoothly over Mingde Central Plaza & West-facing Admin Building -> glides past
-    #     Green Lake Zigzag Bridge & Hexagonal Red-Roof Pavilion (日新亭) -> views Dorms 1-9 & Small Water House.
-    #   - CORE CLIMAX (Autumn Golden Hour, 37% of film = frames 370..590): Slow majestic push-in + wide ~165°
-    #     large-arc orbital showcase around LIBRARY catching low-angle warm Golden-Hour sunset reflections & shadows!
-    #   - FINALE (Winter Dusk): Sweeps past Phase-2 Red-Roof Kindergarten / Stadium / High-Rise cluster into a
-    #     serene snow-clad Winter Dusk high panorama with glowing streetlamps & warm building windows!
+    # V6 ANTI-VERTIGO 30-SECOND (900 FRAMES @ 30FPS, SCENE 101..1000) CINEMATIC DRONE FLIGHT
+    #   - Single unified C² Clamped Cubic B-Spline + Arc-Length Uniform Reparameterization + Gentle Cosine Ease-In/Out
+    #   - Continuous Quaternion B-Spline Orientation (zero roll, strict angular-velocity cap <= 12.5 deg/s, zero whip!)
     # =========================================================================
     SLOW_DRONE_CONTROL_POINTS = [
-        # (frame_anchor, eye_xyz, target_xyz, lens_mm)
-        # --- SPRING (101..218): Dead-center outside Main South Gate -> straight entry facing Library ---
-        (101, (5.8, -298.0, 13.8), (6.5,  56.0, 22.0), 26.5),  # Framing BOTH Left H-Tower/Emblem (-26.5) & Right Name Wall (+42) + Library ahead!
-        (158, (5.2, -230.0, 15.0), (7.0,  56.0, 23.0), 28.8),  # Passing dead-center over Main South Gate X=5.2 (zero Left H-Tower underpass!)
-        (218, (6.5, -152.0, 20.5), (16.0, 34.0, 22.0), 30.8),  # Crossing Mingde Central Plaza
+        # --- SEG 1 (101..280 | 0~6s): South Gate Central Entry -> Straight Mingde Axis to Library ---
+        (101,  (5.2, -304.0, 14.2), (6.5,  56.0, 29.0), 26.0),
+        (160,  (5.5, -222.0, 16.0), (7.2,  56.0, 31.0), 26.5),
+        (225,  (6.8, -124.0, 19.5), (7.8,  56.0, 34.0), 27.5),
+        (280,  (7.5,  -42.0, 24.5), (8.0,  56.0, 36.5), 28.5),
 
-        # --- SUMMER (219..365): Admin Building -> Green Lake Zigzag Bridge & Hexagonal Red Pavilion -> Dorms & Small Water House ---
-        (268, (12.0, -96.0, 25.5),  (94.0, -104.0, 12.5), 31.0), # Sweeping past West-facing red-brick hipped-roof 行政楼
-        (318, (-122.0, -64.0, 26.5), (-192.0, -18.0, 3.2), 31.0),# Gliding over 绿思湖 Zigzag Bridge (折桥) & Hexagonal Red Pavilion (日新亭)!
-        (362, (-166.0, -30.0, 31.0), (-510.0, -26.0, 10.5), 30.0),# Overlooking Phase-1 Dorms 1-9 & opposite 小水房
+        # --- SEG 2 (281..490 | 6~13s): Gentle Climb & Wide Sweeping Arc over Phase-1 Core ---
+        (335,  (-58.0,  -68.0, 58.0), (-145.0, -18.0, 12.0), 28.5),
+        (415,  (-235.0, -86.0, 88.0), (-415.0,  -5.0, 10.0), 28.0),
+        (490,  (-415.0,  -8.0, 96.0), (-575.0,  28.0, 12.0), 28.0),
 
-        # --- AUTUMN GOLDEN HOUR (366..588): LIBRARY ABSOLUTE CORE — Slow Push-In + Wide Large-Arc Orbit (37% of film!) ---
-        (408, (-68.0, -18.0, 25.5), (8.0,  66.0, 23.5), 33.0),  # Returning toward Library SW plaza in warm slanting Golden-Hour rays
-        (455, (-22.0, -32.0, 20.8), (8.0,  64.0, 22.5), 34.5),  # Slow majestic push-in facing Library 38-step stairs, couplet portico & emblem!
-        (502, (18.0,  -32.0, 20.5), (8.0,  66.0, 23.0), 35.0),  # Close front-to-SE push & sweep across 7-bay pilaster facade
-        (546, (62.0,   -6.0, 25.5), (8.0,  76.0, 22.5), 34.0),  # Wide graceful SE-to-East large-arc orbit catching blazing sunset glass reflections!
-        (588, (88.0,   56.0, 35.0), (8.0,  96.0, 20.5), 32.5),  # Completing grand orbital arc past Library East & North 滨湖报告厅 + 后山
+        # --- SEG 3 (491..670 | 13~19s): Ultra-Smooth Curve across Phase-2 Full District ---
+        (555,  (-195.0, 155.0, 94.0), (85.0,  255.0, 18.0), 28.5),
+        (615,  (125.0,  235.0, 90.0), (385.0, 315.0, 20.0), 28.5),
+        (670,  (315.0,  205.0, 82.0), (475.0, 285.0, 16.0), 29.0),
 
-        # --- WINTER DUSK (589..700): Phase-2 Cluster -> Snow-Clad Dusk Finale Panorama ---
-        (640, (128.0, 186.0, 54.0), (215.0, 330.0, 13.0), 30.5),# Gliding past Phase-2 Red-Roof Kindergarten, Second Stadium & High-Rise Dorms
-        (700, (64.0, -112.0, 92.0), (8.0,   76.0, 18.0), 31.0), # Serene snow-clad Winter Dusk high panorama with glowing lamps & warm Library windows!
+        # --- SEG 4 (671..820 | 19~24s): Graceful Return & Low Wide-Radius Slow Orbit of Library ---
+        (725,  (138.0,   42.0, 48.0), (14.0,  66.0, 31.0), 30.0),
+        (775,  (52.0,   -28.0, 30.5), (8.0,   58.0, 35.5), 31.0),
+        (820,  (-26.0,  -34.0, 31.5), (8.0,   58.0, 35.0), 30.5),
+
+        # --- SEG 5 (821..1000 | 24~30s): Pull-Back & Climb to Full Campus Panorama Finale ---
+        (885,  (-10.0, -168.0,  88.0), (8.0,  68.0, 26.0), 29.0),
+        (945,  (4.0,   -335.0, 166.0), (4.0,  82.0, 20.0), 28.0),
+        (1000, (8.0,   -475.0, 232.0), (-8.0, 95.0, 16.0), 27.5),
     ]
 
     def eval_clamped_cubic_bspline(ctrl_vals, u_norm):
@@ -1528,10 +1657,8 @@ def build_complete_v5_scene():
             return ctrl_vals[-1]
         if u <= 1e-9:
             return ctrl_vals[0]
-        # Clamped uniform knot vector of length n + p + 2
         m_int = n - p + 1
         knots = [0.0] * (p + 1) + [j / m_int for j in range(1, m_int)] + [1.0] * (p + 1)
-        # Find knot span k such that knots[k] <= u < knots[k+1]
         k = p
         for idx in range(p, n + 1):
             if knots[idx] <= u < knots[idx + 1]:
@@ -1545,85 +1672,134 @@ def build_complete_v5_scene():
                 d[j] = d[j - 1] * (1.0 - alpha) + d[j] * alpha
         return d[p]
 
+    from mathutils import Quaternion
     ctrl_frames = [pt[0] for pt in SLOW_DRONE_CONTROL_POINTS]
     ctrl_eyes = [Vector(pt[1]) for pt in SLOW_DRONE_CONTROL_POINTS]
     ctrl_tgts = [Vector(pt[2]) for pt in SLOW_DRONE_CONTROL_POINTS]
     ctrl_lens = [float(pt[3]) for pt in SLOW_DRONE_CONTROL_POINTS]
     n_ctrl = len(SLOW_DRONE_CONTROL_POINTS)
 
-    def frame_to_bspline_u(fr):
-        """Smoothly maps frame in [101, 700] to B-spline parameter u in [0, 1] with gentle ease-in/out."""
+    ctrl_qvecs = []
+    prev_q = None
+    for e_pt, t_pt in zip(ctrl_eyes, ctrl_tgts):
+        q = (t_pt - e_pt).normalized().to_track_quat('-Z', 'Y')
+        if prev_q is not None and q.dot(prev_q) < 0.0:
+            q = Quaternion((-q.w, -q.x, -q.y, -q.z))
+        prev_q = q
+        ctrl_qvecs.append(Vector((q.w, q.x, q.y, q.z)))
+
+    N_ARC = 2000
+    u_grid = [i / N_ARC for i in range(N_ARC + 1)]
+    p_grid = [eval_clamped_cubic_bspline(ctrl_eyes, ug) for ug in u_grid]
+    cum_len = [0.0]
+    for i in range(1, N_ARC + 1):
+        cum_len.append(cum_len[-1] + (p_grid[i] - p_grid[i - 1]).length)
+    tot_len = max(1e-6, cum_len[-1])
+
+    anchor_u = [i / (n_ctrl - 1) for i in range(n_ctrl)]
+    anchor_s = [cum_len[min(N_ARC, int(round(au * N_ARC)))] / tot_len for au in anchor_u]
+
+    def frame_to_smooth_s(fr):
         if fr <= ctrl_frames[0]:
             return 0.0
         if fr >= ctrl_frames[-1]:
             return 1.0
         for i in range(n_ctrl - 1):
             if ctrl_frames[i] <= fr <= ctrl_frames[i + 1]:
-                loc_t = (fr - ctrl_frames[i]) / max(1e-6, ctrl_frames[i + 1] - ctrl_frames[i])
-                raw_u = (i + loc_t) / (n_ctrl - 1)
-                # Subtle ease-in at very start and ease-out at very end while preserving C² smoothness
-                ease_u = raw_u * raw_u * (3.0 - 2.0 * raw_u)
-                return 0.86 * raw_u + 0.14 * ease_u
+                lt = (fr - ctrl_frames[i]) / max(1e-6, ctrl_frames[i + 1] - ctrl_frames[i])
+                return anchor_s[i] + lt * (anchor_s[i + 1] - anchor_s[i])
         return 1.0
 
-    def eval_slow_drone(fr):
-        u_b = frame_to_bspline_u(fr)
-        pos = eval_clamped_cubic_bspline(ctrl_eyes, u_b)
-        tgt = eval_clamped_cubic_bspline(ctrl_tgts, u_b)
-        lens = eval_clamped_cubic_bspline(ctrl_lens, u_b)
-        return pos.copy(), tgt.copy(), float(lens)
+    raw_s_arr = []
+    for idx_f, fr in enumerate(range(101, 1001)):
+        tau = idx_f / 899.0
+        s_val = frame_to_smooth_s(fr)
+        ease_tau = tau * tau * (3.0 - 2.0 * tau)
+        raw_s_arr.append(0.86 * s_val + 0.14 * ease_tau)
+    smooth_s_arr = list(raw_s_arr)
+    for _ in range(3):
+        nxt = list(smooth_s_arr)
+        for i in range(1, len(smooth_s_arr) - 1):
+            w_r = min(i, len(smooth_s_arr) - 1 - i, 18)
+            nxt[i] = sum(smooth_s_arr[i - w_r:i + w_r + 1]) / (2 * w_r + 1)
+        smooth_s_arr = nxt
+
+    def s_to_bspline_u(s_target):
+        target_d = max(0.0, min(tot_len, s_target * tot_len))
+        lo, hi = 0, N_ARC
+        while lo < hi:
+            mid = (lo + hi) // 2
+            if cum_len[mid] < target_d:
+                lo = mid + 1
+            else:
+                hi = mid
+        if lo == 0:
+            return 0.0
+        d0, d1 = cum_len[lo - 1], cum_len[lo]
+        frac = 0.0 if (d1 - d0) < 1e-9 else (target_d - d0) / (d1 - d0)
+        return ((lo - 1) + frac) / N_ARC
 
     bldg_clearance = []
     for b in D['B']:
-        bh = 52.0 if b['id'] == 'BH001' else 49.0 if b['kind'] in ('tower', 'residence') else 26.0
+        bh = 53.0 if b['id'] == 'BH001' else 49.0 if b['kind'] in ('tower', 'residence') else 26.0
         for bx, by, bw, bd in b['boxes']:
             bldg_clearance.append((bx - bw / 2 - 4, bx + bw / 2 + 4, by - bd / 2 - 4, by + bd / 2 + 4, bh + 5.0))
-    # Left H-Tower clearance box at X = -36..-17, Y = -238..-226 (leaving central X = -11..+21 completely clear for entry!)
     bldg_clearance.append((-36.5, -16.5, -238.0, -226.0, 27.0))
 
-    tour_ca = bpy.data.cameras.new('00 慢速无人机四季航拍主相机 · Drone_Final_Cam')
+    CAM_V6_NAME = '00 慢速无人机四季航拍主相机 · Drone_V6_Cam'
+    tour_ca = bpy.data.cameras.new(CAM_V6_NAME)
     tour_ca.clip_start = 0.20; tour_ca.clip_end = 22000
-    tour_obj = obj('00 慢速无人机四季航拍主相机 · Drone_Final_Cam', tour_ca, 'Cameras', SLOW_DRONE_CONTROL_POINTS[0][1])
+    tour_obj = obj(CAM_V6_NAME, tour_ca, 'Cameras', SLOW_DRONE_CONTROL_POINTS[0][1])
+    tour_obj.rotation_mode = 'QUATERNION'
 
-    prev_yaw = None
-    prev_eul = None
-    for fr in range(101, 701):
-        p_eye, p_tgt, l_val = eval_slow_drone(fr)
-        p_eye.z = max(p_eye.z, 12.5)
+    MAX_OMEGA_RAD_PER_FRAME = radians(12.5) / 30.0
+    prev_quat = None
+    for idx_f, fr in enumerate(range(101, 1001)):
+        u_b = s_to_bspline_u(smooth_s_arr[idx_f])
+        p_eye = eval_clamped_cubic_bspline(ctrl_eyes, u_b).copy()
+        l_val = float(eval_clamped_cubic_bspline(ctrl_lens, u_b))
+        p_eye.z = max(p_eye.z, 13.5)
         for x0, x1, y0, y1, min_h in bldg_clearance:
             if x0 <= p_eye.x <= x1 and y0 <= p_eye.y <= y1:
                 p_eye.z = max(p_eye.z, min_h)
-        quat = (p_tgt - p_eye).normalized().to_track_quat('-Z', 'Y')
-        eul_raw = quat.to_euler('XYZ', prev_eul) if prev_eul is not None else quat.to_euler('XYZ')
-        if prev_yaw is not None:
-            dyaw = eul_raw.z - prev_yaw
-            bank = max(-0.026, min(0.026, -dyaw * 1.4))
-            quat = quat @ Matrix.Rotation(bank, 4, 'Z').to_quaternion()
-        prev_yaw = eul_raw.z
-        eul_clean = quat.to_euler('XYZ', prev_eul) if prev_eul is not None else quat.to_euler('XYZ')
-        prev_eul = eul_clean.copy()
+
+        qv = eval_clamped_cubic_bspline(ctrl_qvecs, u_b)
+        q_des = Quaternion((qv[0], qv[1], qv[2], qv[3])).normalized()
+        fwd_v = q_des @ Vector((0.0, 0.0, -1.0))
+        q_des = fwd_v.normalized().to_track_quat('-Z', 'Y')
+        if prev_quat is not None:
+            if q_des.dot(prev_quat) < 0.0:
+                q_des = Quaternion((-q_des.w, -q_des.x, -q_des.y, -q_des.z))
+            q_diff = prev_quat.rotation_difference(q_des)
+            if q_diff.angle > MAX_OMEGA_RAD_PER_FRAME:
+                q_des = prev_quat.slerp(q_des, MAX_OMEGA_RAD_PER_FRAME / q_diff.angle)
+                fwd_c = q_des @ Vector((0.0, 0.0, -1.0))
+                q_des = fwd_c.normalized().to_track_quat('-Z', 'Y')
+                if q_des.dot(prev_quat) < 0.0:
+                    q_des = Quaternion((-q_des.w, -q_des.x, -q_des.y, -q_des.z))
+        prev_quat = q_des.copy()
+
         tour_obj.location = p_eye
-        tour_obj.rotation_euler = eul_clean
+        tour_obj.rotation_quaternion = q_des
         tour_ca.lens = l_val
         tour_obj.keyframe_insert(data_path='location', frame=fr)
-        tour_obj.keyframe_insert(data_path='rotation_euler', frame=fr)
+        tour_obj.keyframe_insert(data_path='rotation_quaternion', frame=fr)
         tour_ca.keyframe_insert(data_path='lens', frame=fr)
     apply_smooth_after_100(tour_obj)
     apply_smooth_after_100(tour_ca)
 
-    # Render & Color Management Settings: 2560x1440 (2K) @ 30fps, Cycles RTX 3060 Ti OPTIX + Adaptive Sampling 56 (48~64) + OptiX Denoiser
     s.camera = tour_obj
     s.render.fps = 30
     s.frame_start = 101
-    s.frame_end = 700
-    s.frame_set(158)
+    s.frame_end = 1000
+    s.frame_set(265)
     s.render.resolution_x = 2560
     s.render.resolution_y = 1440
     s.render.resolution_percentage = 100
     s.render.use_persistent_data = True
     s.cycles.samples = 56
     s.cycles.use_adaptive_sampling = True
-    s.cycles.adaptive_threshold = 0.028
+    s.cycles.adaptive_threshold = 0.025
     if hasattr(s.cycles, 'use_animated_seed'):
         s.cycles.use_animated_seed = False
     s.cycles.seed = 2026
@@ -1632,12 +1808,16 @@ def build_complete_v5_scene():
     s.cycles.glossy_bounces = 2
     s.cycles.transmission_bounces = 2
     s.cycles.volume_bounces = 0
+    if hasattr(s.cycles, 'volume_step_rate'):
+        s.cycles.volume_step_rate = 3.0
+    if hasattr(s.cycles, 'volume_preview_step_rate'):
+        s.cycles.volume_preview_step_rate = 3.0
     s.cycles.transparent_max_bounces = 8
     s.cycles.caustics_reflective = False
     s.cycles.caustics_refractive = False
     s.view_settings.view_transform = 'AgX'
     s.view_settings.look = 'AgX - Medium High Contrast'
-    s.view_settings.exposure = 0.04
+    s.view_settings.exposure = 0.05
 
     # 14. Programmatic Self-Checks (Mandatory QA Assertions!)
     bench_objs = [o.name for o in bpy.data.objects if ('长椅' in o.name or 'bench' in o.name.lower() or '石凳' in o.name)]
@@ -1666,3 +1846,7 @@ def build_complete_v5_scene():
     }
     print("V5_BUILD_SUCCESS:", json.dumps(summary, ensure_ascii=False))
     return summary
+
+
+if __name__ == '__main__':
+    build_complete_v5_scene()

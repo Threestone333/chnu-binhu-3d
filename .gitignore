@@ -8,7 +8,9 @@ UE_Campus_Project/
 # Rendered frame sequences & large uncompressed videos (>50MB)
 raw_frames/
 _frames_v5_1440p_png/
+_frames_*_png/
 scripts/_frames_v5_1440p_png/
+scripts/_frames_*_png/
 result/*.mp4
 *.mp4
 *.mov
