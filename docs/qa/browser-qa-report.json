@@ -1,0 +1,2815 @@
+{
+  "startedAt": "2026-12-26T14:59:15.289Z",
+  "url": "http://127.0.0.1:8766/web/",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "checks": {
+    "page_loaded": {
+      "pass": true,
+      "detail": {
+        "loadMs": 4330,
+        "overlay": "done",
+        "pct": "100%",
+        "stage": "三维校园构建完毕，即将进入滨湖校区！"
+      }
+    },
+    "viewport_and_canvas_1440x900": {
+      "pass": true,
+      "detail": {
+        "w": 1440,
+        "h": 900,
+        "cssW": 1440,
+        "cssH": 900
+      }
+    },
+    "no_error_modal": {
+      "pass": true,
+      "detail": ""
+    },
+    "renderer_aces_shadow_exposure_env": {
+      "pass": true,
+      "detail": {
+        "calls": 1133,
+        "triangles": 21019369,
+        "geometries": 1321,
+        "textures": 31,
+        "toneMapping": 4,
+        "exposure": 1.06,
+        "shadowType": 2,
+        "sunShadowMap": [
+          2048,
+          2048
+        ],
+        "sunPosition": [
+          446,
+          260,
+          450
+        ],
+        "sunColor": "fff1d6",
+        "sunIntensity": 2.15,
+        "hemiIntensity": 0.66,
+        "envIntensity": 0.48,
+        "fogDensity": 0.00034
+      }
+    },
+    "model_counts_runtime": {
+      "pass": true,
+      "detail": {
+        "rootNodes": 365,
+        "sourceVisibleObjects": 345,
+        "exportedNodes": 385,
+        "sceneMeshes": 1594,
+        "visibleMeshes": 1587,
+        "instancedBatches": 20,
+        "instancedMeshes": 27,
+        "visibleInstancedMeshes": 27,
+        "gpuInstances": 14606,
+        "shadowCasters": 1465,
+        "uniqueMaterials": 95,
+        "texturedMaterials": 34,
+        "foliageMaterials": 10,
+        "lakeNormalTextures": 1,
+        "windowGlassMaterials": 2,
+        "pickableBuildings": 1390,
+        "walkableMeshes": 189,
+        "catCount": 4,
+        "bikeParts": {
+          "visible": false,
+          "frontWheelRotation": 0,
+          "rearWheelRotation": 0
+        }
+      }
+    },
+    "trees_and_materials_runtime": {
+      "pass": true,
+      "detail": {
+        "visibleInstancedMeshes": 27,
+        "gpuInstances": 14606,
+        "shadowCasters": 1465,
+        "texturedMaterials": 34,
+        "uniqueMaterials": 95,
+        "foliageMaterials": 10,
+        "lakeNormalTextures": 1,
+        "windowGlassMaterials": 2,
+        "pickableBuildings": 1390
+      }
+    },
+    "websocket_none_and_initial_state": {
+      "pass": true,
+      "detail": {
+        "modes": [
+          {
+            "mode": "orbit",
+            "text": "🛸 自由视角"
+          },
+          {
+            "mode": "walk",
+            "text": "🚶 步行游览"
+          },
+          {
+            "mode": "bike",
+            "text": "🚲 骑车游览"
+          }
+        ],
+        "seasons": [
+          {
+            "season": "spring",
+            "text": "🌸 春 · 晨光"
+          },
+          {
+            "season": "summer",
+            "text": "☀️ 夏 · 晴朗"
+          },
+          {
+            "season": "autumn",
+            "text": "🍂 秋 · 黄金夕阳"
+          },
+          {
+            "season": "winter",
+            "text": "❄️ 冬 · 覆雪微光"
+          }
+        ],
+        "landmarks": [
+          "south_gate",
+          "library",
+          "mingde_plaza",
+          "admin",
+          "green_lake",
+          "sports_p1",
+          "dorms_waterhouse",
+          "teaching_sw",
+          "canteen_p1",
+          "phase2_cluster",
+          "overview"
+        ]
+      }
+    },
+    "season_spring_active_and_visible_layer": {
+      "pass": true,
+      "detail": {
+        "season": "spring",
+        "activeButtons": [
+          "spring"
+        ],
+        "sunPosition": [
+          446,
+          260,
+          450
+        ],
+        "sunColor": "fff1d6",
+        "sunIntensity": 2.15,
+        "hemiIntensity": 0.66,
+        "exposure": 1.06,
+        "fogDensity": 0.00034,
+        "seasonalCounts": {
+          "spring": {
+            "total": 4,
+            "visible": 4
+          },
+          "summer": {
+            "total": 4,
+            "visible": 0
+          },
+          "autumn": {
+            "total": 4,
+            "visible": 0
+          },
+          "winter": {
+            "total": 1,
+            "visible": 0
+          }
+        },
+        "visibleDeciduousCanopies": 7,
+        "screenshot": "season_spring_gate.png",
+        "triangles": 21019369,
+        "calls": 1133
+      }
+    },
+    "season_summer_active_and_visible_layer": {
+      "pass": true,
+      "detail": {
+        "season": "summer",
+        "activeButtons": [
+          "summer"
+        ],
+        "sunPosition": [
+          176,
+          590,
+          360
+        ],
+        "sunColor": "ffffff",
+        "sunIntensity": 2.4,
+        "hemiIntensity": 0.64,
+        "exposure": 1.04,
+        "fogDensity": 0.00025,
+        "seasonalCounts": {
+          "spring": {
+            "total": 4,
+            "visible": 0
+          },
+          "summer": {
+            "total": 4,
+            "visible": 4
+          },
+          "autumn": {
+            "total": 4,
+            "visible": 0
+          },
+          "winter": {
+            "total": 1,
+            "visible": 0
+          }
+        },
+        "visibleDeciduousCanopies": 7,
+        "screenshot": "season_summer_gate.png",
+        "triangles": 21019345,
+        "calls": 1132
+      }
+    },
+    "season_autumn_active_and_visible_layer": {
+      "pass": true,
+      "detail": {
+        "season": "autumn",
+        "activeButtons": [
+          "autumn"
+        ],
+        "sunPosition": [
+          -534,
+          148,
+          370
+        ],
+        "sunColor": "ffa952",
+        "sunIntensity": 2.45,
+        "hemiIntensity": 0.58,
+        "exposure": 1.12,
+        "fogDensity": 0.00044,
+        "seasonalCounts": {
+          "spring": {
+            "total": 4,
+            "visible": 0
+          },
+          "summer": {
+            "total": 4,
+            "visible": 0
+          },
+          "autumn": {
+            "total": 4,
+            "visible": 4
+          },
+          "winter": {
+            "total": 1,
+            "visible": 0
+          }
+        },
+        "visibleDeciduousCanopies": 7,
+        "screenshot": "season_autumn_gate.png",
+        "triangles": 21037585,
+        "calls": 1135
+      }
+    },
+    "season_winter_active_and_visible_layer": {
+      "pass": true,
+      "detail": {
+        "season": "winter",
+        "activeButtons": [
+          "winter"
+        ],
+        "sunPosition": [
+          -334,
+          130,
+          480
+        ],
+        "sunColor": "cfe2ff",
+        "sunIntensity": 1.45,
+        "hemiIntensity": 0.68,
+        "exposure": 1.04,
+        "fogDensity": 0.00068,
+        "seasonalCounts": {
+          "spring": {
+            "total": 4,
+            "visible": 0
+          },
+          "summer": {
+            "total": 4,
+            "visible": 0
+          },
+          "autumn": {
+            "total": 4,
+            "visible": 0
+          },
+          "winter": {
+            "total": 1,
+            "visible": 1
+          }
+        },
+        "visibleDeciduousCanopies": 0,
+        "screenshot": "season_winter_gate.png",
+        "triangles": 18452437,
+        "calls": 1126
+      }
+    },
+    "seasons_change_real_lighting": {
+      "pass": true,
+      "detail": {
+        "spring": {
+          "sun": [
+            446,
+            260,
+            450
+          ],
+          "color": "fff1d6",
+          "intensity": 2.15,
+          "fog": 0.00034
+        },
+        "autumn": {
+          "sun": [
+            -534,
+            148,
+            370
+          ],
+          "color": "ffa952",
+          "intensity": 2.45,
+          "fog": 0.00044
+        },
+        "winter": {
+          "sun": [
+            -334,
+            130,
+            480
+          ],
+          "color": "cfe2ff",
+          "intensity": 1.45,
+          "fog": 0.00068
+        }
+      }
+    },
+    "season_back_to_spring": {
+      "pass": true,
+      "detail": {
+        "season": "spring",
+        "layer": {
+          "total": 4,
+          "visible": 4
+        }
+      }
+    },
+    "landmark_south_gate_card": {
+      "pass": true,
+      "detail": {
+        "open": true,
+        "title": "学校正大门（H型双塔与校名景墙）",
+        "zone": "南主入口 · 标志门楼",
+        "activeLandmark": "south_gate"
+      }
+    },
+    "raycast_click_south_gate": {
+      "pass": true,
+      "detail": {
+        "anchor": {
+          "x": 719.9999999999999,
+          "y": 450.0000000000001,
+          "z": 0.9909395816066504
+        },
+        "point": {
+          "x": 720,
+          "y": 510,
+          "dx": 0,
+          "dy": 60,
+          "label": "①_学校正大门_|_左侧H型双塔与立体校徽_·_中央对称内包道路_·_右侧花岗岩校名景墙_1 ①_学校正大门_|_左侧H型双塔与立体校徽_·_中央对称内包道路_·_右侧花岗岩校名景墙"
+        },
+        "card": {
+          "open": true,
+          "title": "学校正大门（H型双塔与校名景墙）",
+          "zone": "南主入口 · 标志门楼",
+          "activeLandmark": "south_gate",
+          "highlighted": true
+        }
+      }
+    },
+    "landmark_library_card": {
+      "pass": true,
+      "detail": {
+        "open": true,
+        "title": "淮北师范大学图书馆（BH001）",
+        "zone": "中轴核心 · 学术殿堂",
+        "activeLandmark": "library"
+      }
+    },
+    "raycast_click_library": {
+      "pass": true,
+      "detail": {
+        "anchor": {
+          "x": 720.0000000000001,
+          "y": 450.0000000000001,
+          "z": 0.9941850103443861
+        },
+        "point": {
+          "x": 720,
+          "y": 450,
+          "dx": 0,
+          "dy": 0,
+          "label": "BH001_图书馆主楼_|_七开间壁柱立面_3 BH001_图书馆主楼_|_七开间壁柱立面"
+        },
+        "card": {
+          "open": true,
+          "title": "淮北师范大学图书馆（BH001）",
+          "zone": "中轴核心 · 学术殿堂",
+          "activeLandmark": "library",
+          "highlighted": true
+        }
+      }
+    },
+    "landmark_mingde_plaza_card": {
+      "pass": true,
+      "detail": {
+        "open": true,
+        "title": "明德中央广场",
+        "zone": "礼仪中轴 · 景观广场",
+        "activeLandmark": "mingde_plaza"
+      }
+    },
+    "landmark_admin_card": {
+      "pass": true,
+      "detail": {
+        "open": true,
+        "title": "行政楼（BH006）",
+        "zone": "东侧中轴 · 行政合院",
+        "activeLandmark": "admin"
+      }
+    },
+    "raycast_click_admin": {
+      "pass": true,
+      "detail": {
+        "anchor": {
+          "x": 720.0000000000003,
+          "y": 449.99999999999994,
+          "z": 0.9923858750471265
+        },
+        "point": {
+          "x": 820,
+          "y": 350,
+          "dx": 100,
+          "dy": -100,
+          "label": "Campus_East_Hill 淮北师范大学_·_滨湖校区_|_11高精度四季数字孪生_v5"
+        },
+        "card": {
+          "open": true,
+          "title": "行政楼（BH006）",
+          "zone": "东侧中轴 · 行政合院",
+          "activeLandmark": "admin",
+          "highlighted": true
+        }
+      }
+    },
+    "landmark_green_lake_card": {
+      "pass": true,
+      "detail": {
+        "open": true,
+        "title": "绿思湖九曲折桥与日新亭",
+        "zone": "中心水景 · 江南园林",
+        "activeLandmark": "green_lake"
+      }
+    },
+    "raycast_click_green_lake": {
+      "pass": true,
+      "detail": {
+        "anchor": {
+          "x": 720,
+          "y": 449.9999999999999,
+          "z": 0.9907292370323443
+        },
+        "point": {
+          "x": 720,
+          "y": 450,
+          "dx": 0,
+          "dy": 0,
+          "label": "④_绿思湖折桥与东北六角红顶日新亭_1 ④_绿思湖折桥与东北六角红顶日新亭"
+        },
+        "card": {
+          "open": true,
+          "title": "绿思湖九曲折桥与日新亭",
+          "zone": "中心水景 · 江南园林",
+          "activeLandmark": "green_lake",
+          "highlighted": true
+        }
+      }
+    },
+    "landmark_sports_p1_card": {
+      "pass": true,
+      "detail": {
+        "open": true,
+        "title": "第一运动场与一期篮排网球场",
+        "zone": "西区运动带 · 活力赛场",
+        "activeLandmark": "sports_p1"
+      }
+    },
+    "raycast_click_sports_p1": {
+      "pass": true,
+      "detail": {
+        "anchor": {
+          "x": 720.0000000000003,
+          "y": 450.0000000000001,
+          "z": 0.9956666885514928
+        },
+        "point": {
+          "x": 680,
+          "y": 370,
+          "dx": -40,
+          "dy": -80,
+          "label": "第一运动场_|_阶梯看台与主席台_7 第一运动场_|_阶梯看台与主席台"
+        },
+        "card": {
+          "open": true,
+          "title": "第一运动场与一期篮排网球场",
+          "zone": "西区运动带 · 活力赛场",
+          "activeLandmark": "sports_p1",
+          "highlighted": true
+        }
+      }
+    },
+    "landmark_dorms_waterhouse_card": {
+      "pass": true,
+      "detail": {
+        "open": true,
+        "title": "一期 1–9 栋学生公寓与新建小水房",
+        "zone": "西区生活园 · 依山宿舍",
+        "activeLandmark": "dorms_waterhouse"
+      }
+    },
+    "raycast_click_dorms_waterhouse": {
+      "pass": true,
+      "detail": {
+        "anchor": {
+          "x": 719.9999999999995,
+          "y": 450,
+          "z": 0.9945500120057861
+        },
+        "point": {
+          "x": 720,
+          "y": 450,
+          "dx": 0,
+          "dy": 0,
+          "label": "BH020_青年教师公寓_1 BH020_青年教师公寓"
+        },
+        "card": {
+          "open": true,
+          "title": "一期 1–9 栋学生公寓与新建小水房",
+          "zone": "西区生活园 · 依山宿舍",
+          "activeLandmark": "dorms_waterhouse",
+          "highlighted": true
+        }
+      }
+    },
+    "landmark_teaching_sw_card": {
+      "pass": true,
+      "detail": {
+        "open": true,
+        "title": "西南教学楼群（文津楼 / 文源楼 / 特教楼）",
+        "zone": "西区教学群 · 红砖连廊",
+        "activeLandmark": "teaching_sw"
+      }
+    },
+    "raycast_click_teaching_sw": {
+      "pass": true,
+      "detail": {
+        "anchor": {
+          "x": 720.0000000000001,
+          "y": 450,
+          "z": 0.9943420072653893
+        },
+        "point": {
+          "x": 720,
+          "y": 410,
+          "dx": 0,
+          "dy": -40,
+          "label": "BH004_文津楼_教学翼_0_1 BH004_文津楼_教学翼_0"
+        },
+        "card": {
+          "open": true,
+          "title": "西南教学楼群（文津楼 / 文源楼 / 特教楼）",
+          "zone": "西区教学群 · 红砖连廊",
+          "activeLandmark": "teaching_sw",
+          "highlighted": true
+        }
+      }
+    },
+    "landmark_canteen_p1_card": {
+      "pass": true,
+      "detail": {
+        "open": true,
+        "title": "岸香餐厅与学生综合服务中心",
+        "zone": "西南生活服务街",
+        "activeLandmark": "canteen_p1"
+      }
+    },
+    "raycast_click_canteen_p1": {
+      "pass": true,
+      "detail": {
+        "anchor": {
+          "x": 720,
+          "y": 450,
+          "z": 0.9931649693803867
+        },
+        "point": {
+          "x": 720,
+          "y": 430,
+          "dx": 0,
+          "dy": -20,
+          "label": "BH022_学生综合服务中心（澡堂·医务室·超市）_3 BH022_学生综合服务中心（澡堂·医务室·超市）"
+        },
+        "card": {
+          "open": true,
+          "title": "岸香餐厅与学生综合服务中心",
+          "zone": "西南生活服务街",
+          "activeLandmark": "canteen_p1",
+          "highlighted": true
+        }
+      }
+    },
+    "landmark_phase2_cluster_card": {
+      "pass": true,
+      "detail": {
+        "open": true,
+        "title": "二期红顶幼儿园、二期食堂与高层公寓群",
+        "zone": "东北二期新区",
+        "activeLandmark": "phase2_cluster"
+      }
+    },
+    "raycast_click_phase2_cluster": {
+      "pass": true,
+      "detail": {
+        "anchor": {
+          "x": 719.9999999999999,
+          "y": 450,
+          "z": 0.99647493731808
+        },
+        "point": {
+          "x": 700,
+          "y": 470,
+          "dx": -20,
+          "dy": 20,
+          "label": "第二运动场_·_墨绿菱形球场围网_1 第二运动场_·_墨绿菱形球场围网"
+        },
+        "card": {
+          "open": true,
+          "title": "二期红顶幼儿园、二期食堂与高层公寓群",
+          "zone": "东北二期新区",
+          "activeLandmark": "phase2_cluster",
+          "highlighted": true
+        }
+      }
+    },
+    "all_main_landmarks_loaded_and_pickable": {
+      "pass": true,
+      "detail": {
+        "landmarks": [
+          "south_gate",
+          "library",
+          "mingde_plaza",
+          "admin",
+          "green_lake",
+          "sports_p1",
+          "dorms_waterhouse",
+          "teaching_sw",
+          "canteen_p1",
+          "phase2_cluster",
+          "overview"
+        ],
+        "pickableBuildings": 1390,
+        "cats": 4
+      }
+    },
+    "orbit_drag_rotates_camera": {
+      "pass": true,
+      "detail": {
+        "before": [
+          5.000000000000007,
+          620,
+          640
+        ],
+        "afterDrag": [
+          -414.9365486954718,
+          726.4019769162958,
+          379.9861746503944
+        ],
+        "moved": 505.24773625905095
+      }
+    },
+    "orbit_wheel_zooms_camera": {
+      "pass": true,
+      "detail": {
+        "distanceBefore": 921.0863151735564,
+        "distanceAfterWheel": 1285.5734525468235
+      }
+    },
+    "teleport_button_enters_walk_at_gate": {
+      "pass": true,
+      "detail": {
+        "doorDist": 0,
+        "modeBefore": "orbit",
+        "modeAfter": "walk",
+        "avatar": {
+          "x": 5,
+          "y": 0.041999999433741664,
+          "z": 266,
+          "yaw": 0,
+          "pitch": -0.05,
+          "speed": 0,
+          "lean": 0,
+          "steer": 0,
+          "wheelAngle": 0
+        },
+        "camera": [
+          5,
+          1.8619999994337417,
+          266
+        ]
+      }
+    },
+    "walk_wasd_moves_on_ground": {
+      "pass": true,
+      "detail": {
+        "movedMeters": 8.699398039657638,
+        "speed": 6.999986277155712,
+        "groundDistanceError": -0.04985827907496132,
+        "avatarBefore": {
+          "x": 5,
+          "y": 0.04199999943374167,
+          "z": 266,
+          "yaw": 0,
+          "pitch": -0.05,
+          "speed": 0,
+          "lean": 0,
+          "steer": 0,
+          "wheelAngle": 0
+        },
+        "avatarAfter": {
+          "x": 5,
+          "y": 0.05490028621071474,
+          "z": 257.30060196034236,
+          "yaw": 0,
+          "pitch": -0.05,
+          "speed": 6.999986277155712,
+          "lean": 0,
+          "steer": 0,
+          "wheelAngle": 0
+        }
+      }
+    },
+    "walk_shift_sprints": {
+      "pass": true,
+      "detail": {
+        "speedBeforeShift": 6.999986277155712,
+        "speedWithShift": 11.549694689997697,
+        "movedMetersWithShift": 10.832713387025194
+      }
+    },
+    "walk_mouse_drag_looks_around": {
+      "pass": true,
+      "detail": {
+        "yawBefore": 0,
+        "yawAfter": -0.672,
+        "pitchBefore": -0.05,
+        "pitchAfter": -0.13000000000000006
+      }
+    },
+    "ride_button_enters_bike_at_library_door": {
+      "pass": true,
+      "detail": {
+        "rideBtnText": "🚲 骑车去这里",
+        "doorDistAfter180ms": 1.1281967335301282,
+        "avatar": {
+          "x": 8,
+          "y": 0.07699999958276749,
+          "z": -25.128196733530128,
+          "yaw": 0,
+          "pitch": -0.13000000000000006,
+          "speed": 5.093005807566409,
+          "lean": 0,
+          "steer": 0,
+          "wheelAngle": -3.3182256868533098
+        },
+        "bikeParts": {
+          "visible": true,
+          "frontWheelRotation": -3.3182256868533098,
+          "rearWheelRotation": -3.3182256868533098
+        }
+      }
+    },
+    "bike_w_accelerates_and_wheels_spin": {
+      "pass": true,
+      "detail": {
+        "speedStart": 0.4208096095332837,
+        "speedAfterW": 18.848445409290658,
+        "walkTopSpeed": 11.549694689997697,
+        "wheelStart": -9.7524616424289,
+        "wheelAfterW": -66.92326313738414,
+        "wheelAfterRoll": -174.15328608398505
+      }
+    },
+    "bike_a_steers_banks_and_turns": {
+      "pass": true,
+      "detail": {
+        "yawBefore": 0,
+        "yawAfter": 1.944525,
+        "steer": 0.35999858704331367,
+        "lean": 0.19999151146731003,
+        "movedMetersWhileTurning": 18.9892571340207
+      }
+    },
+    "mode_button_returns_to_orbit": {
+      "pass": true,
+      "detail": {
+        "mode": "orbit",
+        "bikeVisible": false,
+        "camera": [
+          -15.290110991226925,
+          21.628519823015196,
+          -49.662149145481756
+        ]
+      }
+    },
+    "cat_1_tour_and_raycast_click": {
+      "pass": true,
+      "detail": {
+        "tourName": "明德广场橘猫「大橘」",
+        "bubbleGoneBeforeClick": true,
+        "clickPoint": {
+          "x": 720,
+          "y": 427
+        },
+        "clickOk": true,
+        "bubble": {
+          "show": true,
+          "text": "明德广场橘猫「大橘」：喵~ 欢迎来滨湖校区！我在明德广场台阶晒太阳等你很久啦！",
+          "left": "720.692px",
+          "top": "219.369px"
+        },
+        "bubbleElem": {
+          "left": "720.692px",
+          "top": "219.369px"
+        },
+        "catWorld": {
+          "x": 9.15,
+          "y": 0.13,
+          "z": 175.19
+        }
+      }
+    },
+    "cat_2_tour_and_raycast_click": {
+      "pass": true,
+      "detail": {
+        "tourName": "图书馆三花猫「墨香」",
+        "bubbleGoneBeforeClick": true,
+        "clickPoint": {
+          "x": 707,
+          "y": 439
+        },
+        "clickOk": true,
+        "bubble": {
+          "show": true,
+          "text": "图书馆三花猫「墨香」：喵~ 今天图书馆阳光真好！快上 38 级大台阶看看吧~",
+          "left": "706.647px",
+          "top": "218.905px"
+        },
+        "bubbleElem": {
+          "left": "706.647px",
+          "top": "218.905px"
+        },
+        "catWorld": {
+          "x": 7.94,
+          "y": 0.13,
+          "z": -32.48
+        }
+      }
+    },
+    "cat_3_tour_and_raycast_click": {
+      "pass": true,
+      "detail": {
+        "tourName": "绿思湖小白猫「雪团」",
+        "bubbleGoneBeforeClick": true,
+        "clickPoint": {
+          "x": 753,
+          "y": 433
+        },
+        "clickOk": true,
+        "bubble": {
+          "show": true,
+          "text": "绿思湖小白猫「雪团」：喵呜~ 绿思湖日新亭和九曲折桥的风景全校第一美！",
+          "left": "754.8px",
+          "top": "217.176px"
+        },
+        "bubbleElem": {
+          "left": "754.8px",
+          "top": "217.176px"
+        },
+        "catWorld": {
+          "x": -176.23,
+          "y": 0.26,
+          "z": 12.32
+        }
+      }
+    },
+    "cat_4_tour_and_raycast_click": {
+      "pass": true,
+      "detail": {
+        "tourName": "小水房奶橘猫「暖壶」",
+        "bubbleGoneBeforeClick": true,
+        "clickPoint": {
+          "x": 707,
+          "y": 421
+        },
+        "clickOk": true,
+        "bubble": {
+          "show": true,
+          "text": "小水房奶橘猫「暖壶」：喵！1-6栋对面的小水房就在这儿，打热水记得带校园卡哦~",
+          "left": "706.73px",
+          "top": "221.442px"
+        },
+        "bubbleElem": {
+          "left": "706.73px",
+          "top": "221.442px"
+        },
+        "catWorld": {
+          "x": -558.3,
+          "y": 0.15,
+          "z": 28.65
+        }
+      }
+    },
+    "console_zero_errors": {
+      "pass": true,
+      "detail": {
+        "count": 0,
+        "errors": []
+      }
+    },
+    "page_zero_js_errors": {
+      "pass": true,
+      "detail": []
+    },
+    "network_no_failures": {
+      "pass": true,
+      "detail": []
+    },
+    "network_all_http_200": {
+      "pass": true,
+      "detail": {
+        "responses": 45,
+        "bad": [],
+        "statuses": [
+          200
+        ]
+      }
+    }
+  },
+  "shots": [
+    "season_spring_gate.png",
+    "season_spring_gate.png",
+    "season_summer_gate.png",
+    "season_autumn_gate.png",
+    "season_winter_gate.png",
+    "landmark_south_gate.png",
+    "raycast_south_gate.png",
+    "card_library_open.png",
+    "landmark_library.png",
+    "raycast_library.png",
+    "landmark_mingde_plaza.png",
+    "landmark_admin.png",
+    "raycast_admin.png",
+    "landmark_green_lake.png",
+    "raycast_green_lake.png",
+    "landmark_sports_p1.png",
+    "raycast_sports_p1.png",
+    "landmark_dorms_waterhouse.png",
+    "raycast_dorms_waterhouse.png",
+    "landmark_teaching_sw.png",
+    "raycast_teaching_sw.png",
+    "landmark_canteen_p1.png",
+    "raycast_canteen_p1.png",
+    "landmark_phase2_cluster.png",
+    "raycast_phase2_cluster.png",
+    "landmark_overview.png",
+    "orbit_overview_after_mouse.png",
+    "walk_gate_start.png",
+    "walk_gate_moving.png",
+    "walk_after_look.png",
+    "bike_library_door.png",
+    "bike_riding_turn.png",
+    "cat_tour_orange.png",
+    "cat_click_1.png",
+    "cat_click_2.png",
+    "cat_click_3.png",
+    "cat_click_4.png"
+  ],
+  "logs": {
+    "console": [],
+    "pageErrors": [],
+    "requestFailures": [],
+    "allResponses": [
+      {
+        "status": 200,
+        "url": "http://127.0.0.1:8766/web/"
+      },
+      {
+        "status": 200,
+        "url": "http://127.0.0.1:8766/web/libs/OrbitControls.js"
+      },
+      {
+        "status": 200,
+        "url": "http://127.0.0.1:8766/web/libs/DRACOLoader.js"
+      },
+      {
+        "status": 200,
+        "url": "http://127.0.0.1:8766/web/libs/three.module.min.js"
+      },
+      {
+        "status": 200,
+        "url": "http://127.0.0.1:8766/web/libs/GLTFLoader.js"
+      },
+      {
+        "status": 200,
+        "url": "http://127.0.0.1:8766/web/libs/RoomEnvironment.js"
+      },
+      {
+        "status": 200,
+        "url": "http://127.0.0.1:8766/web/libs/BufferGeometryUtils.js"
+      },
+      {
+        "status": 200,
+        "url": "http://127.0.0.1:8766/web/libs/three.core.min.js"
+      },
+      {
+        "status": 200,
+        "url": "http://127.0.0.1:8766/web/assets/campus_light.glb"
+      },
+      {
+        "status": 200,
+        "url": "http://127.0.0.1:8766/web/favicon.svg"
+      },
+      {
+        "status": 200,
+        "url": "http://127.0.0.1:8766/web/libs/draco/draco_wasm_wrapper.js"
+      },
+      {
+        "status": 200,
+        "url": "http://127.0.0.1:8766/web/libs/draco/draco_decoder.wasm"
+      },
+      {
+        "status": 200,
+        "url": "blob:http://127.0.0.1:8766/5df98000-9dfb-4ae8-ad32-abc049f84156"
+      },
+      {
+        "status": 200,
+        "url": "blob:http://127.0.0.1:8766/f25a4d4b-6f28-4e0e-be61-03d32872f615"
+      },
+      {
+        "status": 200,
+        "url": "blob:http://127.0.0.1:8766/bfd4a90d-0203-436f-a1c6-ffe2e68b05b7"
+      },
+      {
+        "status": 200,
+        "url": "blob:http://127.0.0.1:8766/9a903f13-431f-401e-bf3d-961daa4321a3"
+      },
+      {
+        "status": 200,
+        "url": "blob:http://127.0.0.1:8766/a3e0152b-81f2-46b2-8856-233322d3f370"
+      },
+      {
+        "status": 200,
+        "url": "blob:http://127.0.0.1:8766/a1ea9045-e4c1-4970-b219-3d34492212be"
+      },
+      {
+        "status": 200,
+        "url": "blob:http://127.0.0.1:8766/9ab695ce-9b80-4e12-825d-ad3ce301238e"
+      },
+      {
+        "status": 200,
+        "url": "blob:http://127.0.0.1:8766/ddc13b0d-4879-4595-ba26-9123d61d4367"
+      },
+      {
+        "status": 200,
+        "url": "blob:http://127.0.0.1:8766/0d4bb79a-4310-4b06-bfb4-4721e314805a"
+      },
+      {
+        "status": 200,
+        "url": "blob:http://127.0.0.1:8766/8fbcce61-81da-4c0d-b25a-0127dab8a033"
+      },
+      {
+        "status": 200,
+        "url": "blob:http://127.0.0.1:8766/1f1f0a07-c4bf-4f91-a1d8-389f0ccf2dc7"
+      },
+      {
+        "status": 200,
+        "url": "blob:http://127.0.0.1:8766/184f27f8-03bd-4869-a411-fd6f33a70b91"
+      },
+      {
+        "status": 200,
+        "url": "blob:http://127.0.0.1:8766/70824543-d8e6-4729-8c92-551d419db2ab"
+      },
+      {
+        "status": 200,
+        "url": "blob:http://127.0.0.1:8766/ec918645-8f50-464c-a507-d3f2c910e152"
+      },
+      {
+        "status": 200,
+        "url": "blob:http://127.0.0.1:8766/1e2f869a-aa9c-4a10-aed0-af2aeb1df82b"
+      },
+      {
+        "status": 200,
+        "url": "blob:http://127.0.0.1:8766/1922c93d-0b9d-4fee-bb3b-96ad291432e9"
+      },
+      {
+        "status": 200,
+        "url": "blob:http://127.0.0.1:8766/30fdcb6b-d4f1-4e3b-b044-06d786cc8630"
+      },
+      {
+        "status": 200,
+        "url": "blob:http://127.0.0.1:8766/3dfaea54-9488-489e-8693-c33dfa04d89f"
+      },
+      {
+        "status": 200,
+        "url": "blob:http://127.0.0.1:8766/4ba83859-4d3b-43ab-a7ce-47b7782b2c19"
+      },
+      {
+        "status": 200,
+        "url": "blob:http://127.0.0.1:8766/9e57c0dd-2d7c-4662-8590-76b800484e64"
+      },
+      {
+        "status": 200,
+        "url": "blob:http://127.0.0.1:8766/16b1a690-377f-433c-bfb7-901f886b44ab"
+      },
+      {
+        "status": 200,
+        "url": "blob:http://127.0.0.1:8766/d2c0501f-66e4-47b0-a02d-d36a7cda2ca2"
+      },
+      {
+        "status": 200,
+        "url": "blob:http://127.0.0.1:8766/2ca17c92-3658-495d-9ac5-d89dc46343ed"
+      },
+      {
+        "status": 200,
+        "url": "blob:http://127.0.0.1:8766/70e7af4b-3281-425f-8162-3e02b1b0c5ec"
+      },
+      {
+        "status": 200,
+        "url": "blob:http://127.0.0.1:8766/afad0398-93ea-4294-b947-20e2277b5b74"
+      },
+      {
+        "status": 200,
+        "url": "blob:http://127.0.0.1:8766/601a7b09-1257-466a-a751-a8eea671adb7"
+      },
+      {
+        "status": 200,
+        "url": "blob:http://127.0.0.1:8766/0fdbbdf9-d10d-486a-8e1b-756623b9bf5f"
+      },
+      {
+        "status": 200,
+        "url": "blob:http://127.0.0.1:8766/dc8df8f7-f90a-43e4-9d80-b5612cb39e0e"
+      },
+      {
+        "status": 200,
+        "url": "blob:http://127.0.0.1:8766/3a9e774e-a10f-4594-a65a-4c14388707d9"
+      },
+      {
+        "status": 200,
+        "url": "blob:http://127.0.0.1:8766/71ced55c-1eac-4e79-90cd-8a8c3eabe818"
+      },
+      {
+        "status": 200,
+        "url": "blob:http://127.0.0.1:8766/71ced55c-1eac-4e79-90cd-8a8c3eabe818"
+      },
+      {
+        "status": 200,
+        "url": "blob:http://127.0.0.1:8766/71ced55c-1eac-4e79-90cd-8a8c3eabe818"
+      },
+      {
+        "status": 200,
+        "url": "blob:http://127.0.0.1:8766/71ced55c-1eac-4e79-90cd-8a8c3eabe818"
+      }
+    ],
+    "badResponses": []
+  },
+  "glInfo": {
+    "webgl": true,
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "vendor": "Google Inc. (Intel)",
+    "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+  },
+  "loadMs": 4330,
+  "domInfo": {
+    "title": "淮北师范大学滨湖校区 · 3D 数字校园漫游",
+    "overlayClass": "done",
+    "overlayOpacity": "0",
+    "loadStage": "三维校园构建完毕，即将进入滨湖校区！",
+    "loadPct": "100%",
+    "errorModalShown": false,
+    "errorText": "",
+    "canvas": {
+      "w": 1440,
+      "h": 900,
+      "cssW": 1440,
+      "cssH": 900
+    },
+    "dpr": 1,
+    "inner": [
+      1440,
+      900
+    ],
+    "bodyOverflow": "hidden",
+    "landmarkButtons": [
+      {
+        "id": "south_gate",
+        "text": "① 正大门 H双塔"
+      },
+      {
+        "id": "library",
+        "text": "② 图书馆"
+      },
+      {
+        "id": "mingde_plaza",
+        "text": "③ 明德广场"
+      },
+      {
+        "id": "admin",
+        "text": "④ 行政楼"
+      },
+      {
+        "id": "green_lake",
+        "text": "⑤ 绿思湖/日新亭"
+      },
+      {
+        "id": "sports_p1",
+        "text": "⑥ 一期操场/球场"
+      },
+      {
+        "id": "dorms_waterhouse",
+        "text": "⑦ 1-9栋宿舍/小水房"
+      },
+      {
+        "id": "teaching_sw",
+        "text": "⑧ 西南教学楼群"
+      },
+      {
+        "id": "canteen_p1",
+        "text": "⑨ 岸香餐厅/综合楼"
+      },
+      {
+        "id": "phase2_cluster",
+        "text": "⑩ 二期幼儿园/高层群"
+      },
+      {
+        "id": "overview",
+        "text": "🗺️ 全校鸟瞰"
+      }
+    ],
+    "seasonButtons": [
+      {
+        "season": "spring",
+        "text": "🌸 春 · 晨光"
+      },
+      {
+        "season": "summer",
+        "text": "☀️ 夏 · 晴朗"
+      },
+      {
+        "season": "autumn",
+        "text": "🍂 秋 · 黄金夕阳"
+      },
+      {
+        "season": "winter",
+        "text": "❄️ 冬 · 覆雪微光"
+      }
+    ],
+    "modeButtons": [
+      {
+        "mode": "orbit",
+        "text": "🛸 自由视角"
+      },
+      {
+        "mode": "walk",
+        "text": "🚶 步行游览"
+      },
+      {
+        "mode": "bike",
+        "text": "🚲 骑车游览"
+      }
+    ]
+  },
+  "initial": {
+    "loaded": true,
+    "mode": "orbit",
+    "season": "spring",
+    "seasonButtons": [
+      "spring"
+    ],
+    "modeButtons": [
+      "orbit"
+    ],
+    "camera": [
+      8,
+      21.99999999999998,
+      312
+    ],
+    "target": [
+      6,
+      11,
+      140
+    ],
+    "avatar": {
+      "x": 5,
+      "y": 0.08,
+      "z": 266,
+      "yaw": 0,
+      "pitch": -0.05,
+      "speed": 0,
+      "lean": 0,
+      "steer": 0,
+      "wheelAngle": 0
+    },
+    "renderer": {
+      "calls": 1133,
+      "triangles": 21019369,
+      "geometries": 1321,
+      "textures": 31,
+      "toneMapping": 4,
+      "exposure": 1.06,
+      "shadowType": 2,
+      "sunShadowMap": [
+        2048,
+        2048
+      ],
+      "sunPosition": [
+        446,
+        260,
+        450
+      ],
+      "sunColor": "fff1d6",
+      "sunIntensity": 2.15,
+      "hemiIntensity": 0.66,
+      "envIntensity": 0.48,
+      "fogDensity": 0.00034
+    },
+    "counts": {
+      "sourceVisibleObjects": 345,
+      "convertedFonts": 80,
+      "gnTemplateRoots": 20,
+      "exportedNodes": 385,
+      "rootNodes": 365,
+      "sceneMeshes": 1594,
+      "visibleMeshes": 1587,
+      "instancedMeshes": 27,
+      "visibleInstancedMeshes": 27,
+      "gpuInstances": 14606,
+      "instancedBatches": 20,
+      "shadowCasters": 1465,
+      "uniqueMaterials": 95,
+      "texturedMaterials": 34,
+      "foliageMaterials": 10,
+      "evergreenMaterials": 2,
+      "lakeNormalTextures": 1,
+      "windowGlassMaterials": 2,
+      "pickableBuildings": 1390,
+      "walkableMeshes": 189,
+      "seasonal": {
+        "spring": {
+          "total": 4,
+          "visible": 4
+        },
+        "summer": {
+          "total": 4,
+          "visible": 0
+        },
+        "autumn": {
+          "total": 4,
+          "visible": 0
+        },
+        "winter": {
+          "total": 1,
+          "visible": 0
+        }
+      },
+      "visibleDeciduousCanopies": 7,
+      "catCount": 4,
+      "cats": [
+        {
+          "name": "明德广场橘猫「大橘」",
+          "x": 8.8,
+          "y": 0.15,
+          "z": 173.97,
+          "hitScreen": {
+            "x": 737.4776215562836,
+            "y": 539.5926008288379,
+            "z": 0.9950106326266471
+          },
+          "quote": "喵~ 欢迎来滨湖校区！我在明德广场台阶晒太阳等你很久啦！"
+        },
+        {
+          "name": "图书馆三花猫「墨香」",
+          "x": 7.96,
+          "y": 0.12,
+          "z": -32.4,
+          "hitScreen": {
+            "x": 731.6137733889447,
+            "y": 447.5986095509696,
+            "z": 0.9980148690245028
+          },
+          "quote": "喵~ 今天图书馆阳光真好！快上 38 级大台阶看看吧~"
+        },
+        {
+          "name": "绿思湖小白猫「雪团」",
+          "x": -175.17,
+          "y": 0.25,
+          "z": 12.51,
+          "hitScreen": {
+            "x": 119.30757131128843,
+            "y": 455.9622516311534,
+            "z": 0.9977283125417482
+          },
+          "quote": "喵呜~ 绿思湖日新亭和九曲折桥的风景全校第一美！"
+        },
+        {
+          "name": "小水房奶橘猫「暖壶」",
+          "x": -555,
+          "y": 0.15,
+          "z": 26.37,
+          "hitScreen": {
+            "x": -1211.0975625008264,
+            "y": 458.59139805513587,
+            "z": 0.9976538680063107
+          },
+          "quote": "喵！1-6栋对面的小水房就在这儿，打热水记得带校园卡哦~"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "south_gate",
+          "name": "学校正大门（H型双塔与校名景墙）",
+          "screen": {
+            "x": 694.1392862098127,
+            "y": 585.6994497530261,
+            "z": 0.9913895599003403
+          },
+          "doorScreen": {
+            "x": 667.3040635078185,
+            "y": 835.2226233043181,
+            "z": 0.9852374272716086
+          }
+        },
+        {
+          "id": "library",
+          "name": "淮北师范大学图书馆（BH001）",
+          "screen": {
+            "x": 731.7727409641111,
+            "y": 390.46397471921017,
+            "z": 0.9982817729245064
+          },
+          "doorScreen": {
+            "x": 731.7296399586118,
+            "y": 448.5453892655672,
+            "z": 0.9979642870942277
+          }
+        },
+        {
+          "id": "mingde_plaza",
+          "name": "明德中央广场",
+          "screen": {
+            "x": 716.3776225675309,
+            "y": 487.72024199696847,
+            "z": 0.9965064677054344
+          },
+          "doorScreen": {
+            "x": 710.7652833097294,
+            "y": 531.9716204375404,
+            "z": 0.9952184467493865
+          }
+        },
+        {
+          "id": "admin",
+          "name": "行政楼（BH006）",
+          "screen": {
+            "x": 1241.8886644544352,
+            "y": 439.43049645068254,
+            "z": 0.9966465965883645
+          },
+          "doorScreen": {
+            "x": 1004.8136755695757,
+            "y": 487.9852760576136,
+            "z": 0.9966661865948016
+          }
+        },
+        {
+          "id": "green_lake",
+          "name": "绿思湖九曲折桥与日新亭",
+          "screen": {
+            "x": 27.898484961747194,
+            "y": 451.04771094302123,
+            "z": 0.9976543668013068
+          },
+          "doorScreen": {
+            "x": 130.8556225909637,
+            "y": 455.6053228799543,
+            "z": 0.9977319207236275
+          }
+        },
+        {
+          "id": "sports_p1",
+          "name": "第一运动场与一期篮排网球场",
+          "screen": {
+            "x": -710.9974479194339,
+            "y": 445.3041526325378,
+            "z": 0.9976067827739681
+          },
+          "doorScreen": {
+            "x": -480.91907805549624,
+            "y": 459.5391952326167,
+            "z": 0.9976024436363174
+          }
+        },
+        {
+          "id": "dorms_waterhouse",
+          "name": "一期 1–9 栋学生公寓与新建小水房",
+          "screen": {
+            "x": -1011.6403414119397,
+            "y": 414.8231609081728,
+            "z": 0.998007694060112
+          },
+          "doorScreen": {
+            "x": -1179.327788217969,
+            "y": 456.91593576525014,
+            "z": 0.9976887840064778
+          }
+        },
+        {
+          "id": "teaching_sw",
+          "name": "西南教学楼群（文津楼 / 文源楼 / 特教楼）",
+          "screen": {
+            "x": 44.61237824664866,
+            "y": 426.77847993134054,
+            "z": 0.9964657682836437
+          },
+          "doorScreen": {
+            "x": 404.4329735120047,
+            "y": 492.96099841266573,
+            "z": 0.996502418688769
+          }
+        },
+        {
+          "id": "canteen_p1",
+          "name": "岸香餐厅与学生综合服务中心",
+          "screen": {
+            "x": -4594.571439730261,
+            "y": 475.56495771409385,
+            "z": 0.9948484042591241
+          },
+          "doorScreen": {
+            "x": -3195.928722070079,
+            "y": 501.4369997207901,
+            "z": 0.9962234447254504
+          }
+        },
+        {
+          "id": "phase2_cluster",
+          "name": "二期红顶幼儿园、二期食堂与高层公寓群",
+          "screen": {
+            "x": 1169.7255767002594,
+            "y": 391.81873756351604,
+            "z": 0.9989286652697148
+          },
+          "doorScreen": {
+            "x": 1015.730721748613,
+            "y": 420.5147176849495,
+            "z": 0.9988868716079687
+          }
+        },
+        {
+          "id": "overview",
+          "name": "淮北师范大学滨湖校区全景鸟瞰",
+          "screen": {
+            "x": 608.6592994746294,
+            "y": 448.4561287069673,
+            "z": 0.9980616125073105
+          },
+          "doorScreen": {
+            "x": 683.5803879213703,
+            "y": 721.6544417417388,
+            "z": 0.9889753414796942
+          }
+        }
+      ],
+      "bikeParts": {
+        "visible": false,
+        "frontWheelRotation": 0,
+        "rearWheelRotation": 0
+      }
+    },
+    "card": {
+      "open": false,
+      "title": "淮北师范大学图书馆",
+      "zone": "核心地标",
+      "activeLandmark": "south_gate",
+      "highlighted": false
+    },
+    "bubble": {
+      "show": false,
+      "text": "喵~ 今天图书馆阳光真好！",
+      "left": "",
+      "top": ""
+    }
+  },
+  "seasons": {
+    "spring": {
+      "season": "spring",
+      "activeButtons": [
+        "spring"
+      ],
+      "sunPosition": [
+        446,
+        260,
+        450
+      ],
+      "sunColor": "fff1d6",
+      "sunIntensity": 2.15,
+      "hemiIntensity": 0.66,
+      "exposure": 1.06,
+      "fogDensity": 0.00034,
+      "seasonalCounts": {
+        "spring": {
+          "total": 4,
+          "visible": 4
+        },
+        "summer": {
+          "total": 4,
+          "visible": 0
+        },
+        "autumn": {
+          "total": 4,
+          "visible": 0
+        },
+        "winter": {
+          "total": 1,
+          "visible": 0
+        }
+      },
+      "visibleDeciduousCanopies": 7,
+      "screenshot": "season_spring_gate.png",
+      "triangles": 21019369,
+      "calls": 1133
+    },
+    "summer": {
+      "season": "summer",
+      "activeButtons": [
+        "summer"
+      ],
+      "sunPosition": [
+        176,
+        590,
+        360
+      ],
+      "sunColor": "ffffff",
+      "sunIntensity": 2.4,
+      "hemiIntensity": 0.64,
+      "exposure": 1.04,
+      "fogDensity": 0.00025,
+      "seasonalCounts": {
+        "spring": {
+          "total": 4,
+          "visible": 0
+        },
+        "summer": {
+          "total": 4,
+          "visible": 4
+        },
+        "autumn": {
+          "total": 4,
+          "visible": 0
+        },
+        "winter": {
+          "total": 1,
+          "visible": 0
+        }
+      },
+      "visibleDeciduousCanopies": 7,
+      "screenshot": "season_summer_gate.png",
+      "triangles": 21019345,
+      "calls": 1132
+    },
+    "autumn": {
+      "season": "autumn",
+      "activeButtons": [
+        "autumn"
+      ],
+      "sunPosition": [
+        -534,
+        148,
+        370
+      ],
+      "sunColor": "ffa952",
+      "sunIntensity": 2.45,
+      "hemiIntensity": 0.58,
+      "exposure": 1.12,
+      "fogDensity": 0.00044,
+      "seasonalCounts": {
+        "spring": {
+          "total": 4,
+          "visible": 0
+        },
+        "summer": {
+          "total": 4,
+          "visible": 0
+        },
+        "autumn": {
+          "total": 4,
+          "visible": 4
+        },
+        "winter": {
+          "total": 1,
+          "visible": 0
+        }
+      },
+      "visibleDeciduousCanopies": 7,
+      "screenshot": "season_autumn_gate.png",
+      "triangles": 21037585,
+      "calls": 1135
+    },
+    "winter": {
+      "season": "winter",
+      "activeButtons": [
+        "winter"
+      ],
+      "sunPosition": [
+        -334,
+        130,
+        480
+      ],
+      "sunColor": "cfe2ff",
+      "sunIntensity": 1.45,
+      "hemiIntensity": 0.68,
+      "exposure": 1.04,
+      "fogDensity": 0.00068,
+      "seasonalCounts": {
+        "spring": {
+          "total": 4,
+          "visible": 0
+        },
+        "summer": {
+          "total": 4,
+          "visible": 0
+        },
+        "autumn": {
+          "total": 4,
+          "visible": 0
+        },
+        "winter": {
+          "total": 1,
+          "visible": 1
+        }
+      },
+      "visibleDeciduousCanopies": 0,
+      "screenshot": "season_winter_gate.png",
+      "triangles": 18452437,
+      "calls": 1126
+    }
+  },
+  "landmarks": {
+    "south_gate": {
+      "card": {
+        "open": true,
+        "title": "学校正大门（H型双塔与校名景墙）",
+        "zone": "南主入口 · 标志门楼",
+        "activeLandmark": "south_gate"
+      },
+      "camera": [
+        11,
+        25.999999999999986,
+        306
+      ],
+      "target": [
+        4.999999999999999,
+        6,
+        231.99999999999997
+      ],
+      "screen": {
+        "x": 719.9999999999999,
+        "y": 450.0000000000001,
+        "z": 0.9909395816066504
+      },
+      "doorScreen": {
+        "x": 658.9197609509004,
+        "y": 753.2698879543622,
+        "z": 0.9846479130853198
+      },
+      "screenshot": "landmark_south_gate.png",
+      "triangles": 20586029,
+      "calls": 1102,
+      "raycastClick": {
+        "anchor": {
+          "x": 719.9999999999999,
+          "y": 450.0000000000001,
+          "z": 0.9909395816066504
+        },
+        "point": {
+          "x": 720,
+          "y": 510,
+          "dx": 0,
+          "dy": 60,
+          "label": "①_学校正大门_|_左侧H型双塔与立体校徽_·_中央对称内包道路_·_右侧花岗岩校名景墙_1 ①_学校正大门_|_左侧H型双塔与立体校徽_·_中央对称内包道路_·_右侧花岗岩校名景墙"
+        },
+        "click": {
+          "clicked": true,
+          "topEl": {
+            "tag": "CANVAS",
+            "id": "",
+            "cls": ""
+          }
+        },
+        "card": {
+          "open": true,
+          "title": "学校正大门（H型双塔与校名景墙）",
+          "zone": "南主入口 · 标志门楼",
+          "activeLandmark": "south_gate",
+          "highlighted": true
+        },
+        "ok": true
+      }
+    },
+    "library": {
+      "card": {
+        "open": true,
+        "title": "淮北师范大学图书馆（BH001）",
+        "zone": "中轴核心 · 学术殿堂",
+        "activeLandmark": "library"
+      },
+      "camera": [
+        -26,
+        43.999999999999986,
+        26
+      ],
+      "target": [
+        8,
+        20,
+        -86.00000000000003
+      ],
+      "screen": {
+        "x": 720.0000000000001,
+        "y": 450.0000000000001,
+        "z": 0.9941850103443861
+      },
+      "doorScreen": {
+        "x": 999.2653322591394,
+        "y": 923.397838903836,
+        "z": 0.9893042310563815
+      },
+      "screenshot": "landmark_library.png",
+      "triangles": 19563373,
+      "calls": 729,
+      "raycastClick": {
+        "anchor": {
+          "x": 720.0000000000001,
+          "y": 450.0000000000001,
+          "z": 0.9941850103443861
+        },
+        "point": {
+          "x": 720,
+          "y": 450,
+          "dx": 0,
+          "dy": 0,
+          "label": "BH001_图书馆主楼_|_七开间壁柱立面_3 BH001_图书馆主楼_|_七开间壁柱立面"
+        },
+        "click": {
+          "clicked": true,
+          "topEl": {
+            "tag": "CANVAS",
+            "id": "",
+            "cls": ""
+          }
+        },
+        "card": {
+          "open": true,
+          "title": "淮北师范大学图书馆（BH001）",
+          "zone": "中轴核心 · 学术殿堂",
+          "activeLandmark": "library",
+          "highlighted": true
+        },
+        "ok": true
+      }
+    },
+    "mingde_plaza": {
+      "card": {
+        "open": true,
+        "title": "明德中央广场",
+        "zone": "礼仪中轴 · 景观广场",
+        "activeLandmark": "mingde_plaza"
+      },
+      "camera": [
+        49,
+        32,
+        203
+      ],
+      "target": [
+        5,
+        2,
+        115
+      ],
+      "screen": {
+        "x": 720,
+        "y": 450,
+        "z": 0.9932381778057924
+      },
+      "doorScreen": {
+        "x": 305.5824176504683,
+        "y": 708.4630032564297,
+        "z": 0.9879342716532633
+      },
+      "screenshot": "landmark_mingde_plaza.png",
+      "triangles": 19948829,
+      "calls": 810,
+      "raycastClick": {
+        "kind": "walkable-plaza",
+        "note": "Direct click glides; intro card is verified through the plaza landmark pill."
+      }
+    },
+    "admin": {
+      "card": {
+        "open": true,
+        "title": "行政楼（BH006）",
+        "zone": "东侧中轴 · 行政合院",
+        "activeLandmark": "admin"
+      },
+      "camera": [
+        38.000000000000014,
+        35,
+        152.99999999999994
+      ],
+      "target": [
+        112,
+        11,
+        104.99999999999997
+      ],
+      "screen": {
+        "x": 720.0000000000003,
+        "y": 449.99999999999994,
+        "z": 0.9923858750471265
+      },
+      "doorScreen": {
+        "x": 241.53938916780146,
+        "y": 820.4076742248052,
+        "z": 0.987357547328317
+      },
+      "screenshot": "landmark_admin.png",
+      "triangles": 19557077,
+      "calls": 515,
+      "raycastClick": {
+        "anchor": {
+          "x": 720.0000000000003,
+          "y": 449.99999999999994,
+          "z": 0.9923858750471265
+        },
+        "point": {
+          "x": 820,
+          "y": 350,
+          "dx": 100,
+          "dy": -100,
+          "label": "Campus_East_Hill 淮北师范大学_·_滨湖校区_|_11高精度四季数字孪生_v5"
+        },
+        "click": {
+          "clicked": true,
+          "topEl": {
+            "tag": "CANVAS",
+            "id": "",
+            "cls": ""
+          }
+        },
+        "card": {
+          "open": true,
+          "title": "行政楼（BH006）",
+          "zone": "东侧中轴 · 行政合院",
+          "activeLandmark": "admin",
+          "highlighted": true
+        },
+        "ok": true
+      }
+    },
+    "green_lake": {
+      "card": {
+        "open": true,
+        "title": "绿思湖九曲折桥与日新亭",
+        "zone": "中心水景 · 江南园林",
+        "activeLandmark": "green_lake"
+      },
+      "camera": [
+        -152,
+        27,
+        78
+      ],
+      "target": [
+        -196,
+        3,
+        22
+      ],
+      "screen": {
+        "x": 720,
+        "y": 449.9999999999999,
+        "z": 0.9907292370323443
+      },
+      "doorScreen": {
+        "x": 1085.9136446964922,
+        "y": 510.1735467628883,
+        "z": 0.9899267558326771
+      },
+      "screenshot": "landmark_green_lake.png",
+      "triangles": 18527015,
+      "calls": 425,
+      "raycastClick": {
+        "anchor": {
+          "x": 720,
+          "y": 449.9999999999999,
+          "z": 0.9907292370323443
+        },
+        "point": {
+          "x": 720,
+          "y": 450,
+          "dx": 0,
+          "dy": 0,
+          "label": "④_绿思湖折桥与东北六角红顶日新亭_1 ④_绿思湖折桥与东北六角红顶日新亭"
+        },
+        "click": {
+          "clicked": true,
+          "topEl": {
+            "tag": "CANVAS",
+            "id": "",
+            "cls": ""
+          }
+        },
+        "card": {
+          "open": true,
+          "title": "绿思湖九曲折桥与日新亭",
+          "zone": "中心水景 · 江南园林",
+          "activeLandmark": "green_lake",
+          "highlighted": true
+        },
+        "ok": true
+      }
+    },
+    "sports_p1": {
+      "card": {
+        "open": true,
+        "title": "第一运动场与一期篮排网球场",
+        "zone": "西区运动带 · 活力赛场",
+        "activeLandmark": "sports_p1"
+      },
+      "camera": [
+        -306.0000000000001,
+        61.00000000000001,
+        145
+      ],
+      "target": [
+        -402.0000000000001,
+        5.000000000000001,
+        30.000000000000007
+      ],
+      "screen": {
+        "x": 720.0000000000003,
+        "y": 450.0000000000001,
+        "z": 0.9956666885514928
+      },
+      "doorScreen": {
+        "x": 1140.7464332708705,
+        "y": 604.1004074292529,
+        "z": 0.9942922932048304
+      },
+      "screenshot": "landmark_sports_p1.png",
+      "triangles": 18361621,
+      "calls": 335,
+      "raycastClick": {
+        "anchor": {
+          "x": 720.0000000000003,
+          "y": 450.0000000000001,
+          "z": 0.9956666885514928
+        },
+        "point": {
+          "x": 680,
+          "y": 370,
+          "dx": -40,
+          "dy": -80,
+          "label": "第一运动场_|_阶梯看台与主席台_7 第一运动场_|_阶梯看台与主席台"
+        },
+        "click": {
+          "clicked": true,
+          "topEl": {
+            "tag": "CANVAS",
+            "id": "",
+            "cls": ""
+          }
+        },
+        "card": {
+          "open": true,
+          "title": "第一运动场与一期篮排网球场",
+          "zone": "西区运动带 · 活力赛场",
+          "activeLandmark": "sports_p1",
+          "highlighted": true
+        },
+        "ok": true
+      }
+    },
+    "dorms_waterhouse": {
+      "card": {
+        "open": true,
+        "title": "一期 1–9 栋学生公寓与新建小水房",
+        "zone": "西区生活园 · 依山宿舍",
+        "activeLandmark": "dorms_waterhouse"
+      },
+      "camera": [
+        -503,
+        58.00000000000001,
+        61
+      ],
+      "target": [
+        -585,
+        12,
+        -25
+      ],
+      "screen": {
+        "x": 719.9999999999995,
+        "y": 450,
+        "z": 0.9945500120057861
+      },
+      "doorScreen": {
+        "x": 593.2465521556846,
+        "y": 833.6575409626237,
+        "z": 0.9912628545588678
+      },
+      "screenshot": "landmark_dorms_waterhouse.png",
+      "triangles": 18229513,
+      "calls": 234,
+      "raycastClick": {
+        "anchor": {
+          "x": 719.9999999999995,
+          "y": 450,
+          "z": 0.9945500120057861
+        },
+        "point": {
+          "x": 720,
+          "y": 450,
+          "dx": 0,
+          "dy": 0,
+          "label": "BH020_青年教师公寓_1 BH020_青年教师公寓"
+        },
+        "click": {
+          "clicked": true,
+          "topEl": {
+            "tag": "CANVAS",
+            "id": "",
+            "cls": ""
+          }
+        },
+        "card": {
+          "open": true,
+          "title": "一期 1–9 栋学生公寓与新建小水房",
+          "zone": "西区生活园 · 依山宿舍",
+          "activeLandmark": "dorms_waterhouse",
+          "highlighted": true
+        },
+        "ok": true
+      }
+    },
+    "teaching_sw": {
+      "card": {
+        "open": true,
+        "title": "西南教学楼群（文津楼 / 文源楼 / 特教楼）",
+        "zone": "西区教学群 · 红砖连廊",
+        "activeLandmark": "teaching_sw"
+      },
+      "camera": [
+        -46.99999999999997,
+        56.000000000000036,
+        203.00000000000006
+      ],
+      "target": [
+        -125,
+        14.000000000000002,
+        118.00000000000001
+      ],
+      "screen": {
+        "x": 720.0000000000001,
+        "y": 450,
+        "z": 0.9943420072653893
+      },
+      "doorScreen": {
+        "x": 1342.2996920394153,
+        "y": 779.9359536185782,
+        "z": 0.9917856186745082
+      },
+      "screenshot": "landmark_teaching_sw.png",
+      "triangles": 19267061,
+      "calls": 672,
+      "raycastClick": {
+        "anchor": {
+          "x": 720.0000000000001,
+          "y": 450,
+          "z": 0.9943420072653893
+        },
+        "point": {
+          "x": 720,
+          "y": 410,
+          "dx": 0,
+          "dy": -40,
+          "label": "BH004_文津楼_教学翼_0_1 BH004_文津楼_教学翼_0"
+        },
+        "click": {
+          "clicked": true,
+          "topEl": {
+            "tag": "CANVAS",
+            "id": "",
+            "cls": ""
+          }
+        },
+        "card": {
+          "open": true,
+          "title": "西南教学楼群（文津楼 / 文源楼 / 特教楼）",
+          "zone": "西区教学群 · 红砖连廊",
+          "activeLandmark": "teaching_sw",
+          "highlighted": true
+        },
+        "ok": true
+      }
+    },
+    "canteen_p1": {
+      "card": {
+        "open": true,
+        "title": "岸香餐厅与学生综合服务中心",
+        "zone": "西南生活服务街",
+        "activeLandmark": "canteen_p1"
+      },
+      "camera": [
+        -646,
+        47.99999999999999,
+        110.00000000000004
+      ],
+      "target": [
+        -702,
+        10.000000000000002,
+        186
+      ],
+      "screen": {
+        "x": 720,
+        "y": 450,
+        "z": 0.9931649693803867
+      },
+      "doorScreen": {
+        "x": 1152.0378853467118,
+        "y": 770.7662123415008,
+        "z": 0.9900972748319548
+      },
+      "screenshot": "landmark_canteen_p1.png",
+      "triangles": 19459742,
+      "calls": 167,
+      "raycastClick": {
+        "anchor": {
+          "x": 720,
+          "y": 450,
+          "z": 0.9931649693803867
+        },
+        "point": {
+          "x": 720,
+          "y": 430,
+          "dx": 0,
+          "dy": -20,
+          "label": "BH022_学生综合服务中心（澡堂·医务室·超市）_3 BH022_学生综合服务中心（澡堂·医务室·超市）"
+        },
+        "click": {
+          "clicked": true,
+          "topEl": {
+            "tag": "CANVAS",
+            "id": "",
+            "cls": ""
+          }
+        },
+        "card": {
+          "open": true,
+          "title": "岸香餐厅与学生综合服务中心",
+          "zone": "西南生活服务街",
+          "activeLandmark": "canteen_p1",
+          "highlighted": true
+        },
+        "ok": true
+      }
+    },
+    "phase2_cluster": {
+      "card": {
+        "open": true,
+        "title": "二期红顶幼儿园、二期食堂与高层公寓群",
+        "zone": "东北二期新区",
+        "activeLandmark": "phase2_cluster"
+      },
+      "camera": [
+        155.00000000000006,
+        86.00000000000001,
+        -185
+      ],
+      "target": [
+        280.00000000000006,
+        18.000000000000004,
+        -320
+      ],
+      "screen": {
+        "x": 719.9999999999999,
+        "y": 450,
+        "z": 0.99647493731808
+      },
+      "doorScreen": {
+        "x": 232.0007883190843,
+        "y": 840.7626714288984,
+        "z": 0.9942021625313635
+      },
+      "screenshot": "landmark_phase2_cluster.png",
+      "triangles": 19168555,
+      "calls": 484,
+      "raycastClick": {
+        "anchor": {
+          "x": 719.9999999999999,
+          "y": 450,
+          "z": 0.99647493731808
+        },
+        "point": {
+          "x": 700,
+          "y": 470,
+          "dx": -20,
+          "dy": 20,
+          "label": "第二运动场_·_墨绿菱形球场围网_1 第二运动场_·_墨绿菱形球场围网"
+        },
+        "click": {
+          "clicked": true,
+          "topEl": {
+            "tag": "CANVAS",
+            "id": "",
+            "cls": ""
+          }
+        },
+        "card": {
+          "open": true,
+          "title": "二期红顶幼儿园、二期食堂与高层公寓群",
+          "zone": "东北二期新区",
+          "activeLandmark": "phase2_cluster",
+          "highlighted": true
+        },
+        "ok": true
+      }
+    },
+    "overview": {
+      "card": {
+        "open": true,
+        "title": "淮北师范大学滨湖校区全景鸟瞰",
+        "zone": "1:1 全域数字孪生总览",
+        "activeLandmark": "overview"
+      },
+      "camera": [
+        5.000000000000007,
+        620,
+        640
+      ],
+      "target": [
+        -35,
+        0,
+        -40
+      ],
+      "screen": {
+        "x": 720,
+        "y": 450.0000000000002,
+        "z": 0.9992837621250579
+      },
+      "doorScreen": {
+        "x": 752.852165444176,
+        "y": 730.743135520113,
+        "z": 0.999050231087312
+      },
+      "screenshot": "landmark_overview.png",
+      "triangles": 21915325,
+      "calls": 1545
+    }
+  },
+  "cats": [
+    {
+      "tourName": "明德广场橘猫「大橘」",
+      "bubbleGoneBeforeClick": true,
+      "clickPoint": {
+        "x": 720,
+        "y": 427
+      },
+      "clickOk": true,
+      "bubble": {
+        "show": true,
+        "text": "明德广场橘猫「大橘」：喵~ 欢迎来滨湖校区！我在明德广场台阶晒太阳等你很久啦！",
+        "left": "720.692px",
+        "top": "219.369px"
+      },
+      "bubbleElem": {
+        "left": "720.692px",
+        "top": "219.369px"
+      },
+      "catWorld": {
+        "x": 9.15,
+        "y": 0.13,
+        "z": 175.19
+      }
+    },
+    {
+      "tourName": "图书馆三花猫「墨香」",
+      "bubbleGoneBeforeClick": true,
+      "clickPoint": {
+        "x": 707,
+        "y": 439
+      },
+      "clickOk": true,
+      "bubble": {
+        "show": true,
+        "text": "图书馆三花猫「墨香」：喵~ 今天图书馆阳光真好！快上 38 级大台阶看看吧~",
+        "left": "706.647px",
+        "top": "218.905px"
+      },
+      "bubbleElem": {
+        "left": "706.647px",
+        "top": "218.905px"
+      },
+      "catWorld": {
+        "x": 7.94,
+        "y": 0.13,
+        "z": -32.48
+      }
+    },
+    {
+      "tourName": "绿思湖小白猫「雪团」",
+      "bubbleGoneBeforeClick": true,
+      "clickPoint": {
+        "x": 753,
+        "y": 433
+      },
+      "clickOk": true,
+      "bubble": {
+        "show": true,
+        "text": "绿思湖小白猫「雪团」：喵呜~ 绿思湖日新亭和九曲折桥的风景全校第一美！",
+        "left": "754.8px",
+        "top": "217.176px"
+      },
+      "bubbleElem": {
+        "left": "754.8px",
+        "top": "217.176px"
+      },
+      "catWorld": {
+        "x": -176.23,
+        "y": 0.26,
+        "z": 12.32
+      }
+    },
+    {
+      "tourName": "小水房奶橘猫「暖壶」",
+      "bubbleGoneBeforeClick": true,
+      "clickPoint": {
+        "x": 707,
+        "y": 421
+      },
+      "clickOk": true,
+      "bubble": {
+        "show": true,
+        "text": "小水房奶橘猫「暖壶」：喵！1-6栋对面的小水房就在这儿，打热水记得带校园卡哦~",
+        "left": "706.73px",
+        "top": "221.442px"
+      },
+      "bubbleElem": {
+        "left": "706.73px",
+        "top": "221.442px"
+      },
+      "catWorld": {
+        "x": -558.3,
+        "y": 0.15,
+        "z": 28.65
+      }
+    }
+  ],
+  "final": {
+    "loaded": true,
+    "mode": "orbit",
+    "season": "spring",
+    "seasonButtons": [
+      "spring"
+    ],
+    "modeButtons": [
+      "orbit"
+    ],
+    "camera": [
+      -554.7066842378441,
+      2.4469395692637894,
+      33.584726869217675
+    ],
+    "target": [
+      -558.1066842378441,
+      0.6969395692637901,
+      28.78472686921768
+    ],
+    "avatar": {
+      "x": -15.816518540751453,
+      "y": 0.0772292959028813,
+      "z": -45.62928031576179,
+      "yaw": 2.8256250000000005,
+      "pitch": -0.13000000000000006,
+      "speed": 9.878866998063392,
+      "lean": 0.013264093026478463,
+      "steer": 0.0125040801858102,
+      "wheelAngle": -175.08596735061022
+    },
+    "renderer": {
+      "calls": 151,
+      "triangles": 18133029,
+      "geometries": 1688,
+      "textures": 32,
+      "toneMapping": 4,
+      "exposure": 1.06,
+      "shadowType": 2,
+      "sunShadowMap": [
+        2048,
+        2048
+      ],
+      "sunPosition": [
+        -118.10668423784409,
+        260,
+        338.7847268692177
+      ],
+      "sunColor": "fff1d6",
+      "sunIntensity": 2.15,
+      "hemiIntensity": 0.66,
+      "envIntensity": 0.48,
+      "fogDensity": 0.00034
+    },
+    "counts": {
+      "sourceVisibleObjects": 345,
+      "convertedFonts": 80,
+      "gnTemplateRoots": 20,
+      "exportedNodes": 385,
+      "rootNodes": 365,
+      "sceneMeshes": 1594,
+      "visibleMeshes": 1587,
+      "instancedMeshes": 27,
+      "visibleInstancedMeshes": 27,
+      "gpuInstances": 14606,
+      "instancedBatches": 20,
+      "shadowCasters": 1465,
+      "uniqueMaterials": 104,
+      "texturedMaterials": 40,
+      "foliageMaterials": 10,
+      "evergreenMaterials": 2,
+      "lakeNormalTextures": 1,
+      "windowGlassMaterials": 2,
+      "pickableBuildings": 1390,
+      "walkableMeshes": 189,
+      "seasonal": {
+        "spring": {
+          "total": 4,
+          "visible": 4
+        },
+        "summer": {
+          "total": 4,
+          "visible": 0
+        },
+        "autumn": {
+          "total": 4,
+          "visible": 0
+        },
+        "winter": {
+          "total": 1,
+          "visible": 0
+        }
+      },
+      "visibleDeciduousCanopies": 7,
+      "catCount": 4,
+      "cats": [
+        {
+          "name": "明德广场橘猫「大橘」",
+          "x": 13.17,
+          "y": 0.14,
+          "z": 173.66,
+          "hitScreen": {
+            "x": -192.28129971702413,
+            "y": 145.2424149595898,
+            "z": 1.0016958768480388
+          },
+          "quote": "喵~ 欢迎来滨湖校区！我在明德广场台阶晒太阳等你很久啦！"
+        },
+        {
+          "name": "图书馆三花猫「墨香」",
+          "x": 7.97,
+          "y": 0.15,
+          "z": -31.66,
+          "hitScreen": {
+            "x": -1209.7667461288784,
+            "y": 142.72409316464635,
+            "z": 1.0027336566606706
+          },
+          "quote": "喵~ 今天图书馆阳光真好！快上 38 级大台阶看看吧~"
+        },
+        {
+          "name": "绿思湖小白猫「雪团」",
+          "x": -176.38,
+          "y": 0.28,
+          "z": 15.66,
+          "hitScreen": {
+            "x": -932.5791873318124,
+            "y": 141.23678636303833,
+            "z": 1.0036307383125498
+          },
+          "quote": "喵呜~ 绿思湖日新亭和九曲折桥的风景全校第一美！"
+        },
+        {
+          "name": "小水房奶橘猫「暖壶」",
+          "x": -558.3,
+          "y": 0.13,
+          "z": 28.65,
+          "hitScreen": {
+            "x": 707.4706961933281,
+            "y": 423.9155343432913,
+            "z": 0.8892187596708797
+          },
+          "quote": "喵！1-6栋对面的小水房就在这儿，打热水记得带校园卡哦~"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "south_gate",
+          "name": "学校正大门（H型双塔与校名景墙）",
+          "screen": {
+            "x": -21.410200038599978,
+            "y": 157.33791960706102,
+            "z": 1.0015449942391583
+          },
+          "doorScreen": {
+            "x": 56.9736875602442,
+            "y": 146.19817242688282,
+            "z": 1.0014681168807427
+          }
+        },
+        {
+          "id": "library",
+          "name": "淮北师范大学图书馆（BH001）",
+          "screen": {
+            "x": -1672.0759718434304,
+            "y": 232.22295020082876,
+            "z": 1.0031796988837711
+          },
+          "doorScreen": {
+            "x": -1149.1288907548633,
+            "y": 143.57314811380888,
+            "z": 1.0026724443100867
+          }
+        },
+        {
+          "id": "mingde_plaza",
+          "name": "明德中央广场",
+          "screen": {
+            "x": -388.19614967519425,
+            "y": 148.04143556939226,
+            "z": 1.0019172584163363
+          },
+          "doorScreen": {
+            "x": -203.56597957891177,
+            "y": 145.62448335403224,
+            "z": 1.0017313180567882
+          }
+        },
+        {
+          "id": "admin",
+          "name": "行政楼（BH006）",
+          "screen": {
+            "x": -468.2173892641195,
+            "y": 170.39223683487117,
+            "z": 1.0016805861830036
+          },
+          "doorScreen": {
+            "x": -456.6596528589222,
+            "y": 145.47126155212982,
+            "z": 1.0018016142509552
+          }
+        },
+        {
+          "id": "green_lake",
+          "name": "绿思湖九曲折桥与日新亭",
+          "screen": {
+            "x": -874.1794907375048,
+            "y": 152.37508443070237,
+            "z": 1.0037314005556754
+          },
+          "doorScreen": {
+            "x": -965.6778197272497,
+            "y": 141.46743168412712,
+            "z": 1.0036385199544362
+          }
+        },
+        {
+          "id": "sports_p1",
+          "name": "第一运动场与一期篮排网球场",
+          "screen": {
+            "x": -831.5246906670902,
+            "y": 181.92499316652413,
+            "z": 1.0085260508621312
+          },
+          "doorScreen": {
+            "x": -827.05369203615,
+            "y": 136.36698623005046,
+            "z": 1.005978538799833
+          }
+        },
+        {
+          "id": "dorms_waterhouse",
+          "name": "一期 1–9 栋学生公寓与新建小水房",
+          "screen": {
+            "x": 874.3217109831642,
+            "y": -18.926662294657103,
+            "z": 0.98835357123726
+          },
+          "doorScreen": {
+            "x": 1529.3784377230718,
+            "y": 317.30472205411706,
+            "z": 0.922966630235393
+          }
+        },
+        {
+          "id": "teaching_sw",
+          "name": "西南教学楼群（文津楼 / 文源楼 / 特教楼）",
+          "screen": {
+            "x": -272.5426910767245,
+            "y": 188.93613283268155,
+            "z": 1.0023210765474975
+          },
+          "doorScreen": {
+            "x": -347.07774636489853,
+            "y": 144.81966579450133,
+            "z": 1.0021005580130558
+          }
+        },
+        {
+          "id": "canteen_p1",
+          "name": "岸香餐厅与学生综合服务中心",
+          "screen": {
+            "x": 6014.7488842801,
+            "y": 349.6156867442308,
+            "z": 1.0176492183219141
+          },
+          "doorScreen": {
+            "x": -125735.66667378902,
+            "y": 1197.1610001930228,
+            "z": 0.5192998739445122
+          }
+        },
+        {
+          "id": "phase2_cluster",
+          "name": "二期红顶幼儿园、二期食堂与高层公寓群",
+          "screen": {
+            "x": -3982.555377019612,
+            "y": 235.47523238405137,
+            "z": 1.0037217711057678
+          },
+          "doorScreen": {
+            "x": -4641.413990963762,
+            "y": 139.02947212489838,
+            "z": 1.004757024478066
+          }
+        },
+        {
+          "id": "overview",
+          "name": "淮北师范大学滨湖校区全景鸟瞰",
+          "screen": {
+            "x": -1333.4498628103022,
+            "y": 138.0682901640678,
+            "z": 1.0030915950782693
+          },
+          "doorScreen": {
+            "x": 20.132786476600558,
+            "y": 146.11705148811083,
+            "z": 1.001505334125235
+          }
+        }
+      ],
+      "bikeParts": {
+        "visible": false,
+        "frontWheelRotation": -175.08596735061022,
+        "rearWheelRotation": -175.08596735061022
+      }
+    },
+    "card": {
+      "open": false,
+      "title": "淮北师范大学图书馆（BH001）",
+      "zone": "中轴核心 · 学术殿堂",
+      "activeLandmark": "library",
+      "highlighted": false
+    },
+    "bubble": {
+      "show": true,
+      "text": "小水房奶橘猫「暖壶」：喵！1-6栋对面的小水房就在这儿，打热水记得带校园卡哦~",
+      "left": "707.047px",
+      "top": "308.076px"
+    }
+  },
+  "finishedAt": "2026-12-26T15:01:13.136Z",
+  "failedChecks": [],
+  "ok": true
+}

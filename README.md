@@ -11,7 +11,8 @@
 
 - **在线三维校园入口**：👉 **[https://threestone333.github.io/chnu-binhu-3d/web/](https://threestone333.github.io/chnu-binhu-3d/web/)**
 - **核心交互特性**：
-  - 基于 Draco 压缩与全套 PBR 材质贴图导出的轻量化校园模型（`web/assets/campus_light.glb`，约 17.4 MB），本地化打包 Three.js `r179` 依赖，支持 `ACESFilmicToneMapping`、`PCFSoftShadowMap`（`2048×2048` 太阳阴影）及 `PMREM` 玻璃/湖面反射。
+  - 基于 Draco 压缩与全套 PBR 材质贴图导出的轻量化校园模型（`web/assets/campus_light.glb`，约 23.15 MiB / 24.27 MB），本地化打包 Three.js `r179` 依赖，支持 `ACESFilmicToneMapping`、`PCFSoftShadowMap`（`2048×2048` 太阳阴影）及 `PMREM` 玻璃/湖面反射。
+  - **完整导出逐项核对**：源 `.blend` 的 345 个可见几何对象（265 个网格 + 80 个 3D 立体字）按名称逐一存在于 GLB 中；80 个立体字已转为网格。GLB 共 385 个节点：365 个场景根节点（345 个源对象 + 20 个几何节点植被实例模板）加上 20 个 GPU 实例化枝叶子节点；20 个 `EXT_mesh_gpu_instancing` 批次承载 14,606 个树干/树冠实例（7,303 株树），不是删减后的白模。
   - **三种游览模式一键切换**：
     - `🛸 自由视角（Orbit）`：鼠标拖拽环绕、滚轮缩放、点击地面平滑跳转。
     - `🚶 步行游览（Walk）`：`WASD` / 方向键贴地漫步（带地面高度贴合）、鼠标拖拽环顾四周。
@@ -38,6 +39,14 @@
 ![图书馆与行政楼](docs/images/05_library_and_admin.jpg)
 
 </details>
+
+### 🖥️ 浏览器 WebGL 实机截图（同一正大门机位）
+
+| 🌸 春 · 晨光 | 🍂 秋 · 黄金夕阳 |
+| :---: | :---: |
+| ![浏览器春景](docs/images/06_browser_spring_gate.jpg) | ![浏览器秋景](docs/images/07_browser_autumn_gate.jpg) |
+
+> 以上两张由 Three.js 网页在 Chrome 1440×900 下真实渲染并截取（非 Blender 离线图）。
 
 ---
 
@@ -85,12 +94,17 @@ chnu-binhu-3d/
 ├── index.html                    # 根入口自动跳转至 ./web/
 ├── README.md                     # 项目说明文档
 ├── docs/
-│   └── images/                   # 四季实景高清截图
-│       ├── 01_south_gate_spring.jpg
-│       ├── 02_green_lake_summer.jpg
-│       ├── 03_library_sunset_autumn.jpg
-│       ├── 04_campus_dusk_winter.jpg
-│       └── 05_library_and_admin.jpg
+│   ├── images/                   # 四季实景渲染图 + 浏览器实机截图
+│   │   ├── 01_south_gate_spring.jpg
+│   │   ├── 02_green_lake_summer.jpg
+│   │   ├── 03_library_sunset_autumn.jpg
+│   │   ├── 04_campus_dusk_winter.jpg
+│   │   ├── 05_library_and_admin.jpg
+│   │   ├── 06_browser_spring_gate.jpg
+│   │   └── 07_browser_autumn_gate.jpg
+│   └── qa/                       # 浏览器真机自检报告与像素审计
+│       ├── browser-qa-report.json
+│       └── pixel_audit.json
 ├── web/
 │   ├── index.html                # Three.js 轻量化交互单页应用
 │   └── assets/
@@ -113,3 +127,13 @@ cd chnu-binhu-3d
 python -m http.server 8080
 # 浏览器打开 http://localhost:8080/web/
 ```
+
+---
+
+## ✅ 浏览器真机自检（2026-12-26）
+
+- **环境**：Google Chrome（headless）、1440×900、本地 HTTP 静态服务；真实 WebGL2 / ACES / 2048² 太阳阴影渲染，不是 `file://` 截图或仅静态检查。
+- **51 / 51 项通过**：模型节点计数、四季光影与植被层、10 个地标卡片、9 个真实建筑射线点击（明德广场为可行走地面，卡片由广场标签验证）、3 种模式切换、步行 WASD/Shift/环视、骑行加速/转向压弯、4 只猫寻猫 tour 与真实点击；控制台 0 error、页面 JS 0 error、请求失败 0、45 个 HTTP 响应全部 200。
+- **37 张过程截图**均通过像素完整性检测（1440×900、非空屏）；同一机位中央场景春/夏/秋/冬差异显著，秋季画面 R−B 明显偏暖。
+- **自检中定位并修复**：地标关键词误匹配（点击一栋楼却弹正大门卡片）、猫咪 tour 时走出画面且气泡不跟身、冬季 GPU 实例化阔叶树冠未隐藏（修复后春/夏/秋各 7 个阔叶树冠批次可见，冬季 0）。
+- **证据文件**：[浏览器真机自检 JSON](docs/qa/browser-qa-report.json) · [截图像素审计 JSON](docs/qa/pixel_audit.json)

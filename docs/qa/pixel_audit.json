@@ -1,0 +1,616 @@
+{
+  "shotsChecked": 37,
+  "allNonBlank": true,
+  "failures": [],
+  "seasonCentralSceneMeanAbsDiff": {
+    "spring_vs_summer": 13.925,
+    "spring_vs_autumn": 30.603,
+    "spring_vs_winter": 28.82,
+    "summer_vs_autumn": 37.573,
+    "summer_vs_winter": 32.96,
+    "autumn_vs_winter": 30.091
+  },
+  "seasonCentralSceneMeanRminusB": {
+    "spring": -11.262,
+    "summer": -18.409,
+    "autumn": 54.985,
+    "winter": -5.196
+  },
+  "minStdLuma": 32.01,
+  "minUniqueColorBins8": 2018,
+  "maxDarkFrac": 0.0,
+  "shots": [
+    {
+      "file": "01_initial.png",
+      "width": 1440,
+      "height": 900,
+      "meanRGB": [
+        136.95,
+        144.31,
+        152.12
+      ],
+      "meanLuma": 143.25,
+      "stdLuma": 42.56,
+      "darkFrac": 0.0,
+      "brightFrac": 0.0011,
+      "meanSat": 0.3005,
+      "uniqueColorBins8": 3589
+    },
+    {
+      "file": "bike_library_door.png",
+      "width": 1440,
+      "height": 900,
+      "meanRGB": [
+        144.05,
+        136.48,
+        127.86
+      ],
+      "meanLuma": 137.36,
+      "stdLuma": 54.15,
+      "darkFrac": 0.0,
+      "brightFrac": 0.0011,
+      "meanSat": 0.1866,
+      "uniqueColorBins8": 2018
+    },
+    {
+      "file": "bike_riding_turn.png",
+      "width": 1440,
+      "height": 900,
+      "meanRGB": [
+        126.89,
+        141.24,
+        145.02
+      ],
+      "meanLuma": 138.7,
+      "stdLuma": 44.6,
+      "darkFrac": 0.0,
+      "brightFrac": 0.0011,
+      "meanSat": 0.3198,
+      "uniqueColorBins8": 3798
+    },
+    {
+      "file": "card_library_open.png",
+      "width": 1440,
+      "height": 900,
+      "meanRGB": [
+        139.0,
+        136.17,
+        132.7
+      ],
+      "meanLuma": 136.2,
+      "stdLuma": 52.33,
+      "darkFrac": 0.0,
+      "brightFrac": 0.0024,
+      "meanSat": 0.2638,
+      "uniqueColorBins8": 3313
+    },
+    {
+      "file": "cat_click_1.png",
+      "width": 1440,
+      "height": 900,
+      "meanRGB": [
+        175.36,
+        164.28,
+        145.61
+      ],
+      "meanLuma": 165.88,
+      "stdLuma": 49.06,
+      "darkFrac": 0.0,
+      "brightFrac": 0.0064,
+      "meanSat": 0.2189,
+      "uniqueColorBins8": 3541
+    },
+    {
+      "file": "cat_click_2.png",
+      "width": 1440,
+      "height": 900,
+      "meanRGB": [
+        144.65,
+        137.15,
+        127.64
+      ],
+      "meanLuma": 137.09,
+      "stdLuma": 41.39,
+      "darkFrac": 0.0,
+      "brightFrac": 0.0011,
+      "meanSat": 0.144,
+      "uniqueColorBins8": 2125
+    },
+    {
+      "file": "cat_click_3.png",
+      "width": 1440,
+      "height": 900,
+      "meanRGB": [
+        124.18,
+        140.29,
+        104.62
+      ],
+      "meanLuma": 134.24,
+      "stdLuma": 46.72,
+      "darkFrac": 0.0,
+      "brightFrac": 0.0029,
+      "meanSat": 0.3074,
+      "uniqueColorBins8": 3602
+    },
+    {
+      "file": "cat_click_4.png",
+      "width": 1440,
+      "height": 900,
+      "meanRGB": [
+        122.23,
+        114.29,
+        99.62
+      ],
+      "meanLuma": 114.88,
+      "stdLuma": 38.2,
+      "darkFrac": 0.0,
+      "brightFrac": 0.0074,
+      "meanSat": 0.2336,
+      "uniqueColorBins8": 2909
+    },
+    {
+      "file": "cat_tour_orange.png",
+      "width": 1440,
+      "height": 900,
+      "meanRGB": [
+        175.34,
+        164.35,
+        145.83
+      ],
+      "meanLuma": 165.93,
+      "stdLuma": 48.99,
+      "darkFrac": 0.0,
+      "brightFrac": 0.0028,
+      "meanSat": 0.2177,
+      "uniqueColorBins8": 3514
+    },
+    {
+      "file": "landmark_admin.png",
+      "width": 1440,
+      "height": 900,
+      "meanRGB": [
+        123.21,
+        130.27,
+        121.95
+      ],
+      "meanLuma": 128.28,
+      "stdLuma": 47.8,
+      "darkFrac": 0.0,
+      "brightFrac": 0.0011,
+      "meanSat": 0.2858,
+      "uniqueColorBins8": 3893
+    },
+    {
+      "file": "landmark_canteen_p1.png",
+      "width": 1440,
+      "height": 900,
+      "meanRGB": [
+        125.21,
+        123.8,
+        113.74
+      ],
+      "meanLuma": 123.41,
+      "stdLuma": 39.39,
+      "darkFrac": 0.0,
+      "brightFrac": 0.0011,
+      "meanSat": 0.2554,
+      "uniqueColorBins8": 3321
+    },
+    {
+      "file": "landmark_dorms_waterhouse.png",
+      "width": 1440,
+      "height": 900,
+      "meanRGB": [
+        131.99,
+        130.94,
+        96.51
+      ],
+      "meanLuma": 128.74,
+      "stdLuma": 38.39,
+      "darkFrac": 0.0,
+      "brightFrac": 0.0011,
+      "meanSat": 0.3663,
+      "uniqueColorBins8": 3547
+    },
+    {
+      "file": "landmark_green_lake.png",
+      "width": 1440,
+      "height": 900,
+      "meanRGB": [
+        126.52,
+        139.45,
+        108.5
+      ],
+      "meanLuma": 134.43,
+      "stdLuma": 43.58,
+      "darkFrac": 0.0,
+      "brightFrac": 0.0011,
+      "meanSat": 0.3595,
+      "uniqueColorBins8": 3828
+    },
+    {
+      "file": "landmark_library.png",
+      "width": 1440,
+      "height": 900,
+      "meanRGB": [
+        147.86,
+        145.14,
+        142.18
+      ],
+      "meanLuma": 145.28,
+      "stdLuma": 47.82,
+      "darkFrac": 0.0,
+      "brightFrac": 0.0011,
+      "meanSat": 0.2578,
+      "uniqueColorBins8": 3415
+    },
+    {
+      "file": "landmark_mingde_plaza.png",
+      "width": 1440,
+      "height": 900,
+      "meanRGB": [
+        150.13,
+        151.33,
+        134.34
+      ],
+      "meanLuma": 149.82,
+      "stdLuma": 45.96,
+      "darkFrac": 0.0,
+      "brightFrac": 0.0011,
+      "meanSat": 0.2301,
+      "uniqueColorBins8": 3627
+    },
+    {
+      "file": "landmark_overview.png",
+      "width": 1440,
+      "height": 900,
+      "meanRGB": [
+        143.95,
+        143.65,
+        110.4
+      ],
+      "meanLuma": 141.36,
+      "stdLuma": 36.63,
+      "darkFrac": 0.0,
+      "brightFrac": 0.0011,
+      "meanSat": 0.2988,
+      "uniqueColorBins8": 3602
+    },
+    {
+      "file": "landmark_phase2_cluster.png",
+      "width": 1440,
+      "height": 900,
+      "meanRGB": [
+        140.28,
+        151.9,
+        128.47
+      ],
+      "meanLuma": 147.41,
+      "stdLuma": 46.9,
+      "darkFrac": 0.0,
+      "brightFrac": 0.0011,
+      "meanSat": 0.3007,
+      "uniqueColorBins8": 3911
+    },
+    {
+      "file": "landmark_south_gate.png",
+      "width": 1440,
+      "height": 900,
+      "meanRGB": [
+        140.17,
+        138.22,
+        126.17
+      ],
+      "meanLuma": 137.7,
+      "stdLuma": 42.96,
+      "darkFrac": 0.0,
+      "brightFrac": 0.0011,
+      "meanSat": 0.2433,
+      "uniqueColorBins8": 3699
+    },
+    {
+      "file": "landmark_sports_p1.png",
+      "width": 1440,
+      "height": 900,
+      "meanRGB": [
+        137.57,
+        140.78,
+        101.13
+      ],
+      "meanLuma": 137.21,
+      "stdLuma": 36.78,
+      "darkFrac": 0.0,
+      "brightFrac": 0.0011,
+      "meanSat": 0.38,
+      "uniqueColorBins8": 4103
+    },
+    {
+      "file": "landmark_teaching_sw.png",
+      "width": 1440,
+      "height": 900,
+      "meanRGB": [
+        148.21,
+        148.64,
+        124.13
+      ],
+      "meanLuma": 146.75,
+      "stdLuma": 48.7,
+      "darkFrac": 0.0,
+      "brightFrac": 0.0011,
+      "meanSat": 0.2959,
+      "uniqueColorBins8": 3907
+    },
+    {
+      "file": "orbit_overview_after_mouse.png",
+      "width": 1440,
+      "height": 900,
+      "meanRGB": [
+        150.52,
+        146.72,
+        114.38
+      ],
+      "meanLuma": 145.08,
+      "stdLuma": 32.01,
+      "darkFrac": 0.0,
+      "brightFrac": 0.0011,
+      "meanSat": 0.2846,
+      "uniqueColorBins8": 3188
+    },
+    {
+      "file": "raycast_admin.png",
+      "width": 1440,
+      "height": 900,
+      "meanRGB": [
+        120.64,
+        124.8,
+        117.97
+      ],
+      "meanLuma": 123.51,
+      "stdLuma": 50.82,
+      "darkFrac": 0.0,
+      "brightFrac": 0.0019,
+      "meanSat": 0.2796,
+      "uniqueColorBins8": 4372
+    },
+    {
+      "file": "raycast_canteen_p1.png",
+      "width": 1440,
+      "height": 900,
+      "meanRGB": [
+        120.21,
+        118.51,
+        110.73
+      ],
+      "meanLuma": 118.38,
+      "stdLuma": 45.04,
+      "darkFrac": 0.0,
+      "brightFrac": 0.0023,
+      "meanSat": 0.2465,
+      "uniqueColorBins8": 3482
+    },
+    {
+      "file": "raycast_dorms_waterhouse.png",
+      "width": 1440,
+      "height": 900,
+      "meanRGB": [
+        125.39,
+        124.64,
+        94.13
+      ],
+      "meanLuma": 122.62,
+      "stdLuma": 44.85,
+      "darkFrac": 0.0,
+      "brightFrac": 0.0024,
+      "meanSat": 0.3427,
+      "uniqueColorBins8": 3805
+    },
+    {
+      "file": "raycast_green_lake.png",
+      "width": 1440,
+      "height": 900,
+      "meanRGB": [
+        121.3,
+        133.87,
+        104.47
+      ],
+      "meanLuma": 129.05,
+      "stdLuma": 48.36,
+      "darkFrac": 0.0,
+      "brightFrac": 0.0022,
+      "meanSat": 0.3572,
+      "uniqueColorBins8": 4105
+    },
+    {
+      "file": "raycast_library.png",
+      "width": 1440,
+      "height": 900,
+      "meanRGB": [
+        139.53,
+        136.35,
+        132.79
+      ],
+      "meanLuma": 136.52,
+      "stdLuma": 52.68,
+      "darkFrac": 0.0,
+      "brightFrac": 0.0024,
+      "meanSat": 0.2653,
+      "uniqueColorBins8": 3341
+    },
+    {
+      "file": "raycast_phase2_cluster.png",
+      "width": 1440,
+      "height": 900,
+      "meanRGB": [
+        133.58,
+        143.73,
+        123.85
+      ],
+      "meanLuma": 139.85,
+      "stdLuma": 53.96,
+      "darkFrac": 0.0,
+      "brightFrac": 0.0027,
+      "meanSat": 0.2961,
+      "uniqueColorBins8": 4103
+    },
+    {
+      "file": "raycast_south_gate.png",
+      "width": 1440,
+      "height": 900,
+      "meanRGB": [
+        149.28,
+        137.38,
+        121.54
+      ],
+      "meanLuma": 138.8,
+      "stdLuma": 47.85,
+      "darkFrac": 0.0,
+      "brightFrac": 0.0024,
+      "meanSat": 0.3057,
+      "uniqueColorBins8": 3856
+    },
+    {
+      "file": "raycast_sports_p1.png",
+      "width": 1440,
+      "height": 900,
+      "meanRGB": [
+        131.55,
+        134.12,
+        98.7
+      ],
+      "meanLuma": 131.08,
+      "stdLuma": 43.82,
+      "darkFrac": 0.0,
+      "brightFrac": 0.0023,
+      "meanSat": 0.3648,
+      "uniqueColorBins8": 4271
+    },
+    {
+      "file": "raycast_teaching_sw.png",
+      "width": 1440,
+      "height": 900,
+      "meanRGB": [
+        141.79,
+        142.21,
+        119.23
+      ],
+      "meanLuma": 140.46,
+      "stdLuma": 54.7,
+      "darkFrac": 0.0,
+      "brightFrac": 0.0027,
+      "meanSat": 0.2941,
+      "uniqueColorBins8": 4176
+    },
+    {
+      "file": "season_autumn_gate.png",
+      "width": 1440,
+      "height": 900,
+      "meanRGB": [
+        151.36,
+        121.83,
+        97.58
+      ],
+      "meanLuma": 126.42,
+      "stdLuma": 42.06,
+      "darkFrac": 0.0,
+      "brightFrac": 0.0012,
+      "meanSat": 0.3655,
+      "uniqueColorBins8": 3527
+    },
+    {
+      "file": "season_spring_gate.png",
+      "width": 1440,
+      "height": 900,
+      "meanRGB": [
+        136.94,
+        144.43,
+        152.09
+      ],
+      "meanLuma": 143.33,
+      "stdLuma": 42.55,
+      "darkFrac": 0.0,
+      "brightFrac": 0.0011,
+      "meanSat": 0.3011,
+      "uniqueColorBins8": 3624
+    },
+    {
+      "file": "season_summer_gate.png",
+      "width": 1440,
+      "height": 900,
+      "meanRGB": [
+        136.79,
+        146.99,
+        158.55
+      ],
+      "meanLuma": 145.66,
+      "stdLuma": 41.57,
+      "darkFrac": 0.0,
+      "brightFrac": 0.0011,
+      "meanSat": 0.31,
+      "uniqueColorBins8": 3682
+    },
+    {
+      "file": "season_winter_gate.png",
+      "width": 1440,
+      "height": 900,
+      "meanRGB": [
+        118.54,
+        121.34,
+        123.37
+      ],
+      "meanLuma": 120.93,
+      "stdLuma": 42.13,
+      "darkFrac": 0.0,
+      "brightFrac": 0.0012,
+      "meanSat": 0.2426,
+      "uniqueColorBins8": 2863
+    },
+    {
+      "file": "walk_after_look.png",
+      "width": 1440,
+      "height": 900,
+      "meanRGB": [
+        131.68,
+        133.48,
+        133.88
+      ],
+      "meanLuma": 133.15,
+      "stdLuma": 43.69,
+      "darkFrac": 0.0,
+      "brightFrac": 0.0011,
+      "meanSat": 0.2317,
+      "uniqueColorBins8": 3344
+    },
+    {
+      "file": "walk_gate_moving.png",
+      "width": 1440,
+      "height": 900,
+      "meanRGB": [
+        123.36,
+        129.23,
+        136.92
+      ],
+      "meanLuma": 128.62,
+      "stdLuma": 41.3,
+      "darkFrac": 0.0,
+      "brightFrac": 0.0011,
+      "meanSat": 0.2761,
+      "uniqueColorBins8": 3476
+    },
+    {
+      "file": "walk_gate_start.png",
+      "width": 1440,
+      "height": 900,
+      "meanRGB": [
+        131.47,
+        135.52,
+        143.31
+      ],
+      "meanLuma": 135.18,
+      "stdLuma": 39.67,
+      "darkFrac": 0.0,
+      "brightFrac": 0.0011,
+      "meanSat": 0.2634,
+      "uniqueColorBins8": 3256
+    }
+  ]
+}
