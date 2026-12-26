@@ -101,17 +101,17 @@ def do_export(filepath: Path, img_fmt: str = "WEBP", img_quality: int = 75):
     bpy.ops.export_scene.gltf(**filtered)
     return filepath.stat().st_size / (1024 * 1024)
 
-# First attempt: keep everything visible (including scatter if lightweight)
-size_mb = do_export(OUT_GLB, img_fmt="WEBP", img_quality=75)
-print(f"[EXPORT_GLB] Attempt 1 (with scatter): {size_mb:.2f} MB", flush=True)
+# First attempt: keep everything visible (use standard glTF 2.0 JPEG to avoid EXT_texture_webp loader bug)
+size_mb = do_export(OUT_GLB, img_fmt="JPEG", img_quality=78)
+print(f"[EXPORT_GLB] Attempt 1 (with scatter, JPEG): {size_mb:.2f} MB", flush=True)
 
 # If over 38 MB, hide ultra-dense Geometry Nodes scatter layers and re-export
 if size_mb > 38.0 and scatter_objs:
     for o in scatter_objs:
         o.hide_viewport = True
         o.hide_set(True)
-    size_mb = do_export(OUT_GLB, img_fmt="WEBP", img_quality=72)
-    print(f"[EXPORT_GLB] Attempt 2 (without dense GN scatter): {size_mb:.2f} MB", flush=True)
+    size_mb = do_export(OUT_GLB, img_fmt="JPEG", img_quality=72)
+    print(f"[EXPORT_GLB] Attempt 2 (without dense GN scatter, JPEG): {size_mb:.2f} MB", flush=True)
 
 # If still over 38 MB, downscale images to 512px and re-export with JPEG
 if size_mb > 38.0:
