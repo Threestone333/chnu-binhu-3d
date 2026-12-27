@@ -324,6 +324,51 @@
       .hud-top-right { top: 82px; left: 16px; right: auto; align-items: flex-start; }
       #building-card { top: auto; bottom: 132px; right: 12px; left: 12px; width: auto; }
     }
+
+    /* =====================================================================
+       7. Four-Season Promo Video Player
+       ===================================================================== */
+    .promo-modal {
+      position: fixed; inset: 0; z-index: 400;
+      display: flex; align-items: center; justify-content: center;
+      padding: 24px; background: rgba(3, 8, 18, 0.88);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    }
+    .promo-modal[hidden] { display: none; }
+    .promo-dialog {
+      width: min(1080px, 96vw); max-height: 94vh; overflow-y: auto;
+      padding: 16px; border-radius: 24px;
+      background: linear-gradient(155deg, rgba(28, 39, 62, 0.98), rgba(10, 16, 30, 0.98));
+      border: 1px solid rgba(253, 230, 138, 0.24);
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.68), 0 0 60px rgba(159, 35, 35, 0.2);
+    }
+    .promo-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 4px 6px 12px; }
+    .promo-kicker { display: inline-block; margin-bottom: 5px; color: #fcd34d; font-size: 11px; font-weight: 700; letter-spacing: 1.1px; }
+    .promo-head h2 { color: #fff; font-size: clamp(16px, 2.2vw, 21px); line-height: 1.35; }
+    .promo-close {
+      flex: 0 0 auto; width: 34px; height: 34px; padding: 0;
+      border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08); color: #fff;
+      font-size: 22px; line-height: 1; cursor: pointer;
+    }
+    .promo-close:hover { background: rgba(255, 255, 255, 0.2); }
+    .promo-frame {
+      overflow: hidden; aspect-ratio: 16 / 9; border-radius: 15px;
+      border: 1px solid rgba(255, 255, 255, 0.1); background: #030712;
+    }
+    .promo-frame video { display: block; width: 100%; height: 100%; object-fit: contain; background: #030712; }
+    .promo-foot {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px 16px; padding: 12px 5px 2px;
+      color: var(--text-sub); font-size: 12px; line-height: 1.6;
+    }
+    .promo-foot a { color: #fcd34d; font-weight: 600; text-decoration: none; }
+    .promo-foot a:hover { text-decoration: underline; }
+    @media (max-width: 768px) {
+      .promo-modal { padding: 10px; }
+      .promo-dialog { padding: 11px; border-radius: 18px; }
+      .promo-head { padding-bottom: 9px; gap: 8px; }
+    }
   </style>
 </head>
 <body>
@@ -351,6 +396,29 @@
       <h3>三维校园场景加载异常</h3>
       <p id="error-text"></p>
       <button onclick="location.reload()">重新加载页面</button>
+    </div>
+  </div>
+
+  <!-- 30-second Four-Season Promo Video -->
+  <div class="promo-modal" id="promo-modal" role="dialog" aria-modal="true" aria-labelledby="promo-title" hidden>
+    <div class="promo-dialog">
+      <div class="promo-head">
+        <div>
+          <span class="promo-kicker">四季一镜到底 · 30 秒 · 1080p 网页高清版</span>
+          <h2 id="promo-title">淮北师范大学滨湖校区 · 四季航拍宣传片</h2>
+        </div>
+        <button class="promo-close" id="promo-close" type="button" aria-label="关闭宣传片">×</button>
+      </div>
+      <div class="promo-frame">
+        <video id="promo-video" controls playsinline preload="none" poster="./assets/promo_v7_poster.jpg">
+          <source src="./campus_drone_v7_promo_web.mp4" type="video/mp4">
+          您的浏览器不支持 HTML5 视频，请直接下载宣传片。
+        </video>
+      </div>
+      <div class="promo-foot">
+        <span>春 · 清晨入校　夏 · 活力校园　秋 · 金秋光影　冬 · 蓝调暖灯</span>
+        <a href="./campus_drone_v7_promo_web.mp4" download>下载网页高清版（1080p）</a>
+      </div>
     </div>
   </div>
 
@@ -410,7 +478,7 @@
       <span class="speed-badge" id="speed-badge">0.0 km/h</span>
       <div class="dock-sep"></div>
       <button class="dock-btn" id="btn-cat-tour">🐱 寻猫互动</button>
-      <a class="dock-btn video-cta" href="https://github.com/Threestone333/chnu-binhu-3d/releases/tag/v1.0" target="_blank" rel="noopener">🎬 观看 2K 航拍视频</a>
+      <button class="dock-btn video-cta" id="btn-promo-video" type="button" aria-haspopup="dialog" aria-controls="promo-modal" aria-expanded="false">🎬 四季宣传片 · 30s</button>
     </div>
   </div>
 
@@ -1316,7 +1384,10 @@
     });
 
     // Input Listeners
-    window.addEventListener('keydown', (e) => { keyState[e.code] = true; });
+    window.addEventListener('keydown', (e) => {
+      if (!document.getElementById('promo-modal').hidden) return;
+      keyState[e.code] = true;
+    });
     window.addEventListener('keyup', (e) => { keyState[e.code] = false; });
 
     let downXY = { x: 0, y: 0 };
@@ -1359,6 +1430,7 @@
     window.addEventListener('pointerup', (e) => {
       dragLook = false;
       if (e.button !== 0 || Math.hypot(e.clientX - downXY.x, e.clientY - downXY.y) > 6) return;
+      if (!document.getElementById('promo-modal').hidden) return;
 
       pointerNDC.x = (e.clientX / window.innerWidth) * 2 - 1;
       pointerNDC.y = -(e.clientY / window.innerHeight) * 2 + 1;
@@ -1649,6 +1721,56 @@
     });
 
     tick();
+  </script>
+  <script>
+    (() => {
+      const modal = document.getElementById('promo-modal');
+      const trigger = document.getElementById('btn-promo-video');
+      const closeButton = document.getElementById('promo-close');
+      const video = document.getElementById('promo-video');
+
+      function openPromo() {
+        if (!modal.hidden) return;
+        modal.hidden = false;
+        trigger.setAttribute('aria-expanded', 'true');
+        closeButton.focus();
+      }
+
+      function closePromo() {
+        if (modal.hidden) return;
+        video.pause();
+        modal.hidden = true;
+        trigger.setAttribute('aria-expanded', 'false');
+        trigger.focus();
+      }
+
+      trigger.addEventListener('click', openPromo);
+      closeButton.addEventListener('click', closePromo);
+      modal.addEventListener('pointerdown', (event) => {
+        if (event.target === modal) closePromo();
+      });
+      document.addEventListener('keydown', (event) => {
+        if (modal.hidden) return;
+        if (event.key === 'Escape') {
+          event.preventDefault();
+          closePromo();
+          return;
+        }
+        if (event.key !== 'Tab') return;
+        const focusable = [...modal.querySelectorAll('button, video, a[href]')];
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }, true);
+
+      if (location.hash === '#promo') openPromo();
+    })();
   </script>
 </body>
 </html>
