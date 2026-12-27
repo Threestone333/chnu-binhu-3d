@@ -31,8 +31,15 @@
 
 - **在线播放**：[四季宣传片 · 网页高清播放器](https://threestone333.github.io/chnu-binhu-3d/web/#promo)（也可在 3D 校园底部点击「🎬 四季宣传片 · 30s」）
 - **网页视频直链**：[campus_drone_v7_promo_web.mp4](https://threestone333.github.io/chnu-binhu-3d/web/campus_drone_v7_promo_web.mp4) — 1920×1080 · 30 fps · H.264 High · yuv420p · faststart · 约 40.5 MiB
+- **2K 原画下载（v2.0 Release）**：[campus_drone_v7_promo_2k.mp4](https://github.com/Threestone333/chnu-binhu-3d/releases/download/v2.0/campus_drone_v7_promo_2k.mp4) — 2560×1440 · 30 fps · 900 帧 · 30 秒 · H.264 · 约 132.9 MiB
 
-> 2K 原画母版为 2560×1440（30.0 秒 / 900 帧 / 约 133 MB），超出 GitHub 单文件托管限制，不直接纳入 Git 仓库。仓库与在线站点提供的是专为网页重压的高清版。
+### 📦 Blender 完整工程文件
+
+**[下载 campus_cloud_packed.blend（v2.0 Release）](https://github.com/Threestone333/chnu-binhu-3d/releases/download/v2.0/campus_cloud_packed.blend)** — 约 41.0 MiB
+
+工程文件已内嵌全部贴图与字体；下载后用 Blender 直接打开即可使用，无需另行寻找外部素材。
+
+> 前往 [v2.0 Release](https://github.com/Threestone333/chnu-binhu-3d/releases/tag/v2.0) 可查看并下载 2K 原画母版与 Blender 完整工程文件。2K 原画为 2560×1440（30.0 秒 / 900 帧 / 约 133 MB）；这些大文件作为 Release Assets 托管，不纳入 Git 仓库。
 
 ---
 
